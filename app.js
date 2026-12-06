@@ -184,10 +184,6 @@
       '<p class="eyebrow">2027년 시험 대비 · 무료</p>' +
       '<h1>20문항으로<br><em>내 약점</em>이 보인다</h1>' +
       '<p class="hero-sub">실제 출제 범위 그대로 만든 자체 창작 문제. 답을 고르면 바로 해설, 끝나면 영역별 정답률까지.</p>' +
-      '<div class="badge-card">' +
-      '<div class="badge-label">만든 사람</div>' +
-      '<p class="badge-text">' + esc(DATA.author.badge) + "</p>" +
-      "</div>" +
       "</section>" +
       '<section class="track-list">' + cards + "</section>" +
       '<footer class="site-foot">' +
