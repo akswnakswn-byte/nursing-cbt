@@ -1,7 +1,7 @@
 {
-  "name": "간호 CBT 미니 모의고사",
+  "name": "간호·요양 CBT 미니 모의고사",
   "short_name": "간호CBT",
-  "description": "2027 간호조무사 CBT 20문항, NCLEX-RN NGN 15문항 무료 미니 모의고사",
+  "description": "2027 간호조무사 CBT 30문항, 요양보호사 30문항 무료 미니 모의고사",
   "lang": "ko",
   "dir": "ltr",
   "start_url": "./",

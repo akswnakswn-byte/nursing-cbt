@@ -1,6 +1,6 @@
 /* 서비스워커 — 네트워크 우선, 실패하면 캐시(오프라인 대비)
    내용을 크게 바꾼 뒤에는 CACHE 이름의 v1을 v2로 올려주세요. */
-var CACHE = "nursing-cbt-v2";
+var CACHE = "nursing-cbt-v3";
 var ASSETS = [
   "./",
   "index.html",

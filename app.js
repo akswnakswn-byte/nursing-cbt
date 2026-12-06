@@ -1,5 +1,5 @@
 /* ============================================================
-   간호 CBT 미니 모의고사 — 동작 코드 (Vanilla JS, 의존성 없음)
+   간호·요양 CBT 미니 모의고사 — 동작 코드 (Vanilla JS, 의존성 없음)
    화면: home(홈) → exam(문제 풀이) → result(채점·해설·CTA)
    ============================================================ */
 (function () {
@@ -178,16 +178,16 @@
       '<div class="page home">' +
       '<header class="brand-bar">' +
       '<span class="logo" aria-hidden="true">CBT</span>' +
-      '<span class="brand-name">간호 CBT<small>미니 모의고사</small></span>' +
+      '<span class="brand-name">간호·요양 CBT<small>미니 모의고사</small></span>' +
       "</header>" +
       '<section class="hero">' +
       '<p class="eyebrow">2027년 시험 대비 · 무료</p>' +
-      '<h1>20문항으로<br><em>내 약점</em>이 보인다</h1>' +
-      '<p class="hero-sub">실제 출제 범위 그대로 만든 자체 창작 문제. 답을 고르면 바로 해설, 끝나면 영역별 정답률까지.</p>' +
+      '<h1>실전 CBT로<br><em>내 약점</em>이 보인다</h1>' +
+      '<p class="hero-sub">간호조무사 30제 · 요양보호사 30제. 실제 출제 범위 그대로 만든 자체 창작 문제입니다. 답을 고르면 바로 해설, 끝나면 영역별 정답률까지.</p>' +
       "</section>" +
       '<section class="track-list">' + cards + "</section>" +
       '<footer class="site-foot">' +
-      '<p><b>학습용 안내</b> 국시원·NCLEX 기출 원문을 복제하지 않고, 임상 경험을 바탕으로 새로 쓴 문제입니다. 실제 시험의 문항 수·배점과 다를 수 있습니다.</p>' +
+      '<p><b>학습용 안내</b> 국시원 기출 원문을 복제하지 않고, 임상 경험을 바탕으로 새로 쓴 문제입니다. 실제 시험의 문항 수·배점과 다를 수 있습니다.</p>' +
       '<p class="copy">© 2026 간호공부 · 무료 배포용</p>' +
       "</footer>" +
       "</div>"
@@ -348,6 +348,17 @@
   }
 
   function ctaCardHtml(tid) {
+    if (tid === "ybs") {
+      return (
+        '<section class="cta-card">' +
+        '<p class="cta-kicker">요양보호사도 같은 방식으로</p>' +
+        '<h3>요양보호사 필기,<br>매일 한 편씩 정리해요</h3>' +
+        '<p class="cta-sub">장기요양보험·노인질환·요양보호 각론을 시험에 나오는 형태로 한 편씩 정리합니다. 네이버 프리미엄콘텐츠 \'간호공부\'에서 이어서 보세요.</p>' +
+        '<button class="btn cta primary" data-action="cta" data-cta="naver-premium">매일 10시 요양보호사 핵심 정리 받아보기 <span>네이버 프리미엄콘텐츠 \'간호공부\' →</span></button>' +
+        '<button class="btn cta ghost" data-action="cta" data-cta="kmong-care">요양보호사 기출 포인트 암기표 보기 <span>크몽 전자책 →</span></button>' +
+        "</section>"
+      );
+    }
     if (tid === "kna") {
       return (
         '<section class="cta-card">' +
@@ -361,10 +372,10 @@
     }
     return (
       '<section class="cta-card">' +
-      '<p class="cta-kicker">NCLEX는 암기표로 정리됩니다</p>' +
-      '<h3>약리·Lab·전 과목<br>핵심 암기표 133쪽</h3>' +
-      '<p class="cta-sub">시험 직전 30분에 보는 약리 어미·해독제·Lab 수치·전 과목 요약. 크몽 전자책으로 바로 받아보세요.</p>' +
-      '<button class="btn cta primary" data-action="cta" data-cta="kmong-nclex">약리·Lab·전 과목 핵심 암기표 133쪽 보기 <span>크몽 NCLEX 전자책 →</span></button>' +
+      '<p class="cta-kicker">여기서 끝내지 마세요</p>' +
+      '<h3>매일 오전 10시,<br>핵심 정리를 받아보세요</h3>' +
+      '<p class="cta-sub">국시원 출제 범위를 기출 예상주제로 한 편씩 정리합니다. 네이버 프리미엄콘텐츠 \'간호공부\'에서 이어서 보세요.</p>' +
+      '<button class="btn cta primary" data-action="cta" data-cta="naver-premium">매일 10시 핵심 정리 받아보기 <span>네이버 프리미엄콘텐츠 \'간호공부\' →</span></button>' +
       "</section>"
     );
   }
@@ -414,8 +425,8 @@
 
     var empty = S.reviewMode === "wrong" && wrongCount === 0 ? '<p class="review-empty">틀린 문제가 없어요. 전체 해설로 복습해 보세요.</p>' : "";
 
-    var primaryCta = t.id === "kna" ? "naver-premium" : "kmong-nclex";
-    var primaryLabel = t.id === "kna" ? "매일 10시 CBT 핵심 정리 받기" : "핵심 암기표 133쪽 보기";
+    var primaryCta = "naver-premium";
+    var primaryLabel = t.id === "ybs" ? "매일 10시 요양보호사 핵심 정리 받기" : "매일 10시 CBT 핵심 정리 받기";
 
     return (
       '<div class="page result">' +
@@ -600,7 +611,7 @@
   }
 
   function openCta(key) {
-    var map = { "naver-premium": CTA.naverPremium, "kmong-kna": CTA.kmongKna, "kmong-nclex": CTA.kmongNclex };
+    var map = { "naver-premium": CTA.naverPremium, "kmong-kna": CTA.kmongKna, "kmong-care": CTA.kmongCare, "kmong-nclex": CTA.kmongNclex };
     var url = map[key];
     if (!url) {
       toast(CTA.pendingMessage || "링크 준비 중이에요.");
@@ -612,9 +623,9 @@
 
   function shareResult() {
     var t = track(S.result.trackId);
-    var text = t.name + " " + S.result.score + "점 (" + S.result.total + "문항 중 " + S.result.correct + "정답) · 간호 CBT 미니 모의고사";
+    var text = t.name + " " + S.result.score + "점 (" + S.result.total + "문항 중 " + S.result.correct + "정답) · 간호·요양 CBT 미니 모의고사";
     if (navigator.share) {
-      navigator.share({ title: "간호 CBT 미니 모의고사", text: text }).catch(function () {});
+      navigator.share({ title: "간호·요양 CBT 미니 모의고사", text: text }).catch(function () {});
       return;
     }
     if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -694,7 +705,7 @@
     }
   });
 
-  /* 해시로 바로 시작: index.html#kna / #nclex */
+  /* 해시로 바로 시작: index.html#kna / #ybs */
   function fromHash() {
     var id = (location.hash || "").replace("#", "").trim();
     if (id && track(id) && S.view === "home") openStart(id);
