@@ -16,8 +16,13 @@ from playwright.sync_api import sync_playwright
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 PORT = 8011
-EXPECT = {"kna": 30, "ybs": 30}
-TOTAL_EXPECT = 60
+EXPECT = {"kna": 80, "ybs": 80}
+TOTAL_EXPECT = 160
+DIAGRAM_MIN = {"kna": 8, "ybs": 8}
+SUBJECT_PLAN = {
+    "kna": {"기초간호학개요": 16, "보건간호학개요": 14, "공중보건학개론": 16, "의료관계법규": 12, "실기": 22},
+    "ybs": {"요양보호개론·장기요양보험": 20, "노인건강·치매": 20, "요양보호 각론·실무": 20, "응급·감염·노인권익": 20},
+}
 
 errors = []
 
@@ -63,7 +68,9 @@ def main():
                     answer: q.answer,
                     explanation: q.explanation || "",
                     tip: q.tip || "",
-                    stem: q.stem || ""
+                    stem: q.stem || "",
+                    hasDiagram: !!q.diagram,
+                    diagramHasSvg: !!q.diagram && q.diagram.indexOf("<svg") > -1
                   }))
                 }))
               };
@@ -100,6 +107,12 @@ def main():
             check(used == set(t["subjects"]), f"{tid}: 모든 과목에 문항 배분 {sorted(used)}")
             counts = {s: sum(1 for q in qs if q["subject"] == s) for s in t["subjects"]}
             print(f"       {tid} 과목 분포: {counts}")
+            check(counts == SUBJECT_PLAN[tid], f"{tid}: 계획한 과목 배분과 일치 {counts}")
+            dia = [q["id"] for q in qs if q["hasDiagram"]]
+            bad_svg = [q["id"] for q in qs if q["hasDiagram"] and not q["diagramHasSvg"]]
+            check(len(dia) >= DIAGRAM_MIN[tid], f"{tid}: 그림(도식) 문제 {len(dia)}문항 (최소 {DIAGRAM_MIN[tid]})")
+            check(not bad_svg, f"{tid}: 그림 문항에 SVG 마크업 포함 ({bad_svg})")
+            print(f"       {tid} 그림 문항: {dia}")
         check(grand == TOTAL_EXPECT, f"총 {grand}문항 (기대 {TOTAL_EXPECT})")
         check(len(all_ids) == len(set(all_ids)), "문항 ID 중복 없음")
         print(f"       버전 {data['version']}")
@@ -109,7 +122,7 @@ def main():
         body = page.inner_text("body")
         check(page.locator(".track-card").count() == 2, "트랙 카드 2개")
         check("실전 CBT로" in body and "내 약점" in body, "히어로 문구 '실전 CBT로 내 약점이 보인다'")
-        check("간호조무사 30제" in body and "요양보호사 30제" in body, "히어로 서브에 30제 표기")
+        check("간호조무사 80제" in body and "요양보호사 80제" in body, "히어로 서브에 80제 표기")
         check("NCLEX" not in body, "국내 시험 전용: NCLEX 문구 없음")
         check("만든 사람" not in body and page.locator(".badge-card").count() == 0, "'만든 사람' 배지 없음")
 
@@ -128,6 +141,14 @@ def main():
             page.wait_for_selector(".exam")
             track = next(t for t in data["tracks"] if t["id"] == tid)
             for i, q in enumerate(track["questions"]):
+                if q["hasDiagram"]:
+                    svg = page.locator(".q-diagram svg")
+                    if svg.count() != 1:
+                        check(False, f"{tid} {q['id']}: 그림 1개 렌더 기대 (실제 {svg.count()})")
+                    else:
+                        box = svg.first.bounding_box()
+                        ok = bool(box) and box["width"] > 0 and box["height"] > 0
+                        check(ok, f"{tid} {q['id']}: 그림 렌더 {'%.0fx%.0f' % (box['width'], box['height']) if box else 'none'}")
                 ans = q["answer"]
                 idxs = ans if isinstance(ans, list) else [ans]
                 for k in idxs:

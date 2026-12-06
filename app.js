@@ -45,6 +45,17 @@
     return null;
   }
 
+  /* 그림(도식) 문제: stem 아래, 선택지 위에 카드형 그림 박스로 렌더링 */
+  function diagramHtml(q, cls) {
+    if (!q || !q.diagram) return "";
+    return (
+      '<figure class="q-diagram' + (cls ? " " + cls : "") + '" aria-label="문제 도식">' +
+      q.diagram +
+      (q.diagramCaption ? '<figcaption>' + esc(q.diagramCaption) + "</figcaption>" : "") +
+      "</figure>"
+    );
+  }
+
   function mmss(sec) {
     var m = Math.floor(sec / 60);
     var s = sec % 60;
@@ -183,7 +194,7 @@
       '<section class="hero">' +
       '<p class="eyebrow">2027년 시험 대비 · 무료</p>' +
       '<h1>실전 CBT로<br><em>내 약점</em>이 보인다</h1>' +
-      '<p class="hero-sub">간호조무사 30제 · 요양보호사 30제. 실제 출제 범위 그대로 만든 자체 창작 문제입니다. 답을 고르면 바로 해설, 끝나면 영역별 정답률까지.</p>' +
+      '<p class="hero-sub">간호조무사 80제 · 요양보호사 80제. 실제 출제 범위 그대로 만든 자체 창작 문제입니다. 그림(도식) 문제 16문항 포함. 답을 고르면 바로 해설, 끝나면 영역별 정답률까지.</p>' +
       "</section>" +
       '<section class="track-list">' + cards + "</section>" +
       '<footer class="site-foot">' +
@@ -304,6 +315,7 @@
       '<span class="q-type">' + (q.type === "sata" ? "복수 정답" : "5지선다") + "</span></div>" +
       '<h2 class="stem">' + esc(q.stem) + "</h2>" +
       (q.type === "sata" ? '<p class="sata-hint">정답을 모두 고른 뒤 확인을 눌러주세요.</p>' : "") +
+      diagramHtml(q) +
       '<div class="choices">' + choices + "</div>" +
       explain +
       "</main>" +
@@ -480,6 +492,7 @@
       '<span class="rv-arrow">›</span></summary>' +
       '<div class="rv-body">' +
       '<p class="rv-stem">' + esc(q.stem) + "</p>" +
+      diagramHtml(q, "in-review") +
       '<ul class="rv-choices">' + choices + "</ul>" +
       '<p class="rv-row"><b>내 답</b> ' + myAns + " <b>· 정답</b> " + corAns + "</p>" +
       "<p class=\"rv-exp\">" + esc(q.explanation) + "</p>" +

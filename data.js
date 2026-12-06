@@ -4,10 +4,11 @@
    ※ 국시원 기출 원문을 복제하지 않고 새로 쓴 문제입니다.
    ※ 문항을 추가·수정할 때: choices 배열 순서와 answer 인덱스(0부터)를
       반드시 함께 확인하세요. 자세한 검수 방법은 README.md 참고.
+   ※ 그림(도식) 문제는 diagram(인라인 SVG) 필드로 그립니다.
    ============================================================ */
 
 window.QUIZ_DATA = {
-  version: "2.0.0",
+  version: "3.0.0",
   updated: "2026-12-06",
   author: {
     badge: "임상 10년 RN · 다락원 교재 3권 집필",
@@ -20,12 +21,12 @@ window.QUIZ_DATA = {
       id: "kna",
       name: "2027 간호조무사 CBT 모의고사",
       short: "간호조무사",
-      tag: "30문항 · 5과목 · 약 35분",
-      intro: "국시원 간호조무사 출제 범위 그대로. 기초간호학개요·보건간호학개요·공중보건학개론·의료관계법규·실기를 30문항으로 압축했습니다. 간호사(RN) 전용 내용은 넣지 않았습니다.",
-      estimateMin: 35,
+      tag: "80문항 · 5과목 · 약 80분",
+      intro: "국시원 간호조무사 출제 범위 그대로. 기초간호학개요 16 · 보건간호학개요 14 · 공중보건학개론 16 · 의료관계법규 12 · 실기 22 = 80문항이고, 그림(도식) 문제 8문항이 들어 있습니다. 간호사(RN) 전용 내용은 넣지 않았습니다.",
+      estimateMin: 80,
       subjects: ["기초간호학개요", "보건간호학개요", "공중보건학개론", "의료관계법규", "실기"],
       questions: [
-        {
+{
           id: "kna-01",
           subject: "기초간호학개요",
           topic: "활력징후",
@@ -510,6 +511,955 @@ window.QUIZ_DATA = {
           answer: 1,
           explanation: "매니큐어·손톱 연장·말초 냉감·움직임은 측정값을 떨어뜨리므로 따뜻하게 하고 손을 쉬게 한 뒤 잽니다. 정상은 95% 이상이며 90% 이하는 즉시 보고해야 합니다.",
           tip: "SpO2 정상 95% 이상 · 매니큐어·냉감·움직임은 오차"
+        },
+{
+          id: "kna-31",
+          subject: "기초간호학개요",
+          topic: "활력징후",
+          type: "mcq",
+          stem: "그림 A~D 중 요골맥박을 측정하는 부위는?",
+          diagram: `<svg viewBox="0 0 320 190" role="img" aria-label="맥박 측정 부위 A~D">
+  <rect x="0" y="0" width="320" height="190" rx="12" fill="#ffffff"/>
+  <circle cx="160" cy="28" r="13" fill="#f7fafd" stroke="#0e2740" stroke-width="1.5"/>
+  <path d="M160 42 V50" stroke="#c9d9e6" stroke-width="8" stroke-linecap="round"/>
+  <path d="M136 54 H184 L179 104 H141 Z" fill="#f7fafd" stroke="#0e2740" stroke-width="1.4"/>
+  <path d="M136 58 L106 100" stroke="#e6cfc2" stroke-width="11" stroke-linecap="round"/>
+  <path d="M184 58 L214 100" stroke="#e6cfc2" stroke-width="11" stroke-linecap="round"/>
+  <path d="M148 104 L144 158" stroke="#e6cfc2" stroke-width="13" stroke-linecap="round"/>
+  <path d="M172 104 L176 158" stroke="#e6cfc2" stroke-width="13" stroke-linecap="round"/>
+  <path d="M144 166 H128" stroke="#c9d9e6" stroke-width="7" stroke-linecap="round"/>
+  <path d="M176 166 H192" stroke="#c9d9e6" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="106" cy="103" r="9" fill="#1fc8a9"/><text x="106" y="107" font-size="9" fill="#ffffff" text-anchor="middle" font-family="sans-serif" font-weight="800">A</text>
+  <circle cx="160" cy="48" r="9" fill="#0e2740"/><text x="160" y="52" font-size="9" fill="#ffffff" text-anchor="middle" font-family="sans-serif" font-weight="800">B</text>
+  <circle cx="160" cy="112" r="9" fill="#0e2740"/><text x="160" y="116" font-size="9" fill="#ffffff" text-anchor="middle" font-family="sans-serif" font-weight="800">C</text>
+  <circle cx="128" cy="166" r="9" fill="#0e2740"/><text x="128" y="170" font-size="9" fill="#ffffff" text-anchor="middle" font-family="sans-serif" font-weight="800">D</text>
+  <text x="252" y="70" font-size="9.5" fill="#74899c" font-family="sans-serif">A 손목</text>
+  <text x="196" y="40" font-size="9.5" fill="#74899c" font-family="sans-serif">B 목</text>
+  <text x="186" y="126" font-size="9.5" fill="#74899c" font-family="sans-serif">C 사타구니</text>
+  <text x="204" y="178" font-size="9.5" fill="#74899c" font-family="sans-serif">D 발등</text>
+</svg>`,
+          diagramCaption: "A는 손목, B는 목, C는 사타구니, D는 발등의 맥박 부위입니다.",
+          choices: [
+            "A",
+            "B",
+            "C",
+            "D",
+            "A와 B 모두"
+          ],
+          answer: 0,
+          explanation: "요골맥박은 손목의 엄지손가락 쪽(요골동맥)에서 잽니다. 목은 경동맥, 사타구니는 대퇴동맥, 발등은 족배동맥이며, 목 부위는 양쪽을 동시에 누르면 뇌혈류가 줄 수 있어 한쪽씩 확인합니다.",
+          tip: "요골 = 손목 엄지쪽 · 경동맥 = 목 · 대퇴 = 사타구니"
+        },
+        {
+          id: "kna-32",
+          subject: "기초간호학개요",
+          topic: "체위",
+          type: "mcq",
+          stem: "그림과 같은 체위를 취해 주었을 때 기대되는 효과로 가장 옳은 것은?",
+          diagram: `<svg viewBox="0 0 320 150" role="img" aria-label="상체를 올린 반좌위">
+  <rect x="0" y="0" width="320" height="150" rx="12" fill="#ffffff"/>
+  <path d="M48 110 H288" stroke="#dfe9f2" stroke-width="10" stroke-linecap="round"/>
+  <path d="M52 110 V40" stroke="#c9d9e6" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="66" cy="50" r="13" fill="#0e2740"/>
+  <path d="M76 62 L122 104" stroke="#0e2740" stroke-width="16" stroke-linecap="round"/>
+  <path d="M122 104 L192 96 L264 100" stroke="#0e2740" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <rect x="180" y="86" width="36" height="12" rx="6" fill="#e8f0f7" stroke="#c9d9e6" stroke-width="1"/>
+  <text x="300" y="46" font-size="9.5" fill="#74899c" font-family="sans-serif" text-anchor="end">침상 머리를 올린 자세</text>
+</svg>`,
+          diagramCaption: "침상 머리를 올리고 무릎 아래를 받쳐 준 자세입니다.",
+          choices: [
+            "횡격막이 내려가 폐활량이 늘고 복부 수술 부위의 긴장이 줄어든다",
+            "뇌로 가는 혈류가 늘어 머리 수술 직후에 사용한다",
+            "다리 정맥환류가 늘어 다리 부종이 빨리 빠진다",
+            "복압이 높아져 배변이 쉬워진다",
+            "경추의 부담이 줄어 목 통증이 사라진다"
+          ],
+          answer: 0,
+          explanation: "상체를 올린 반좌위는 횡격막이 아래로 내려가 폐활량이 늘고, 복부 수술 부위의 긴장이 줄어 호흡과 기침이 편해집니다. 머리를 낮추는 체위는 뇌혈류를 늘리는 경우에 쓰고, 다리 부종에는 다리 올리기를 합니다.",
+          tip: "반좌위 = 횡격막 내려감 · 폐활량 증가 · 복부 긴장 감소"
+        },
+        {
+          id: "kna-33",
+          subject: "기초간호학개요",
+          topic: "무균술",
+          type: "mcq",
+          stem: "그림에서 멸균영역으로 볼 수 있는 곳은?",
+          diagram: `<svg viewBox="0 0 320 168" role="img" aria-label="멸균포 위의 영역 구분">
+  <rect x="0" y="0" width="320" height="168" rx="12" fill="#ffffff"/>
+  <rect x="30" y="30" width="260" height="86" rx="4" fill="#ffffff" stroke="#0e2740" stroke-width="1.6"/>
+  <rect x="38" y="36" width="244" height="74" rx="3" fill="none" stroke="#c9d9e6" stroke-width="6"/>
+  <path d="M46 116 V150 Q46 156 52 156 H132" fill="#ffffff" stroke="#0e2740" stroke-width="1.6"/>
+  <rect x="196" y="64" width="26" height="34" rx="5" fill="#f2f6fa" stroke="#8fa6b8" stroke-width="1.4"/>
+  <rect x="202" y="56" width="14" height="10" rx="3" fill="#f2f6fa" stroke="#8fa6b8" stroke-width="1.4"/>
+  <text x="46" y="48" font-size="11" fill="#dd554c" font-family="sans-serif" font-weight="800">A</text>
+  <text x="150" y="80" font-size="11" fill="#0da489" font-family="sans-serif" font-weight="800">B</text>
+  <text x="86" y="140" font-size="11" fill="#0e2740" font-family="sans-serif" font-weight="800">C</text>
+  <text x="210" y="86" font-size="11" fill="#0e2740" font-family="sans-serif" font-weight="800">D</text>
+  <text x="160" y="166" font-size="9" fill="#74899c" text-anchor="middle" font-family="sans-serif">회색 테두리 = 멸균포의 가장자리</text>
+</svg>`,
+          diagramCaption: "A는 멸균포 가장자리, B는 포 안쪽, C는 탁자 아래로 늘어진 부분, D는 포 위에 올린 비멸균 물품입니다.",
+          choices: [
+            "A — 멸균포의 가장자리",
+            "B — 멸균포 가장자리에서 안쪽으로 떨어진 중앙 부분",
+            "C — 탁자 아래로 늘어진 부분",
+            "D — 멸균포 위에 올려둔 물품의 바닥면",
+            "A와 C 모두"
+          ],
+          answer: 1,
+          explanation: "멸균포의 가장자리 2~3cm와 탁자 아래로 늘어진 부분은 비멸균으로 봅니다. 포 위에 비멸균 물품을 올리면 그 부분도 오염되므로, 멸균영역 안에서는 멸균 물품만 다룹니다.",
+          tip: "멸균영역 = 테두리 2~3cm 안쪽 + 탁자 위쪽만"
+        },
+        {
+          id: "kna-34",
+          subject: "기초간호학개요",
+          topic: "산소요법",
+          type: "mcq",
+          stem: "그림 A~D 중 분당 1~3L의 낮은 유량으로 산소를 투여할 때 가장 알맞은 기구는?",
+          diagram: `<svg viewBox="0 0 320 168" role="img" aria-label="산소 투여 기구 네 가지">
+  <rect x="0" y="0" width="320" height="168" rx="12" fill="#ffffff"/>
+  <circle cx="52" cy="64" r="17" fill="#f7fafd" stroke="#0e2740" stroke-width="1.6"/><path d="M45 66 v9 M59 66 v9" stroke="#1fc8a9" stroke-width="3.2" stroke-linecap="round"/><path d="M61 74 q16 10 16 28" stroke="#1fc8a9" stroke-width="2.4" fill="none"/><path d="M43 74 q-16 10 -16 28" stroke="#1fc8a9" stroke-width="2.4" fill="none"/>
+  <circle cx="132" cy="64" r="17" fill="#f7fafd" stroke="#0e2740" stroke-width="1.6"/><path d="M114 62 q18 30 36 0 q-4 21 -18 21 q-14 0 -18 -21 z" fill="#dbe9f5" stroke="#4f7fae" stroke-width="1.6"/><circle cx="116" cy="74" r="3" fill="#ffffff" stroke="#4f7fae" stroke-width="1.2"/><circle cx="148" cy="74" r="3" fill="#ffffff" stroke="#4f7fae" stroke-width="1.2"/>
+  <circle cx="212" cy="64" r="17" fill="#f7fafd" stroke="#0e2740" stroke-width="1.6"/><path d="M194 62 q18 30 36 0 q-4 21 -18 21 q-14 0 -18 -21 z" fill="#dbe9f5" stroke="#4f7fae" stroke-width="1.6"/><path d="M204 82 h16 l5 15 h-26 z" fill="#e8933a" stroke="#c1771f" stroke-width="1.4"/>
+  <circle cx="292" cy="64" r="17" fill="#f7fafd" stroke="#0e2740" stroke-width="1.6"/><path d="M274 62 q18 30 36 0 q-4 21 -18 21 q-14 0 -18 -21 z" fill="#dbe9f5" stroke="#4f7fae" stroke-width="1.6"/><path d="M278 82 q14 36 28 0 z" fill="#cfe3f2" stroke="#4f7fae" stroke-width="1.6"/>
+  <g font-size="11" font-family="sans-serif" font-weight="800" fill="#0e2740" text-anchor="middle">
+    <text x="52" y="146">A</text><text x="132" y="146">B</text><text x="212" y="146">C</text><text x="292" y="146">D</text>
+  </g>
+  <g font-size="8.5" font-family="sans-serif" fill="#74899c" text-anchor="middle">
+    <text x="52" y="160">코에 끼우는 기구</text><text x="132" y="160">얼굴 덮는 마스크</text><text x="212" y="160">농도 조절 장치</text><text x="292" y="160">주머니 부착</text>
+  </g>
+</svg>`,
+          diagramCaption: "A는 코에 끼우는 기구, B~D는 얼굴을 덮는 마스크입니다.",
+          choices: [
+            "A",
+            "B",
+            "C",
+            "D",
+            "B와 D 모두"
+          ],
+          answer: 0,
+          explanation: "비강 캐뉼라(A)는 분당 1~6L의 낮은 유량에 쓰고 식사·대화가 편합니다. 단순 마스크는 5~8L, 벤츄리 마스크(C)는 정확한 농도 조절, 비재호흡 마스크(D)는 고농도 산소가 필요할 때 사용합니다.",
+          tip: "저유량 1~3L = 비강 캐뉼라 · 고농도 = 마스크"
+        },
+        {
+          id: "kna-35",
+          subject: "기초간호학개요",
+          topic: "활력징후",
+          type: "mcq",
+          stem: "호흡수를 측정하는 방법으로 가장 옳은 것은?",
+          choices: [
+            "숨을 크게 들이마시게 한 뒤 30초간 세고 2를 곱한다",
+            "대상자가 호흡을 조절하지 못하도록 맥박을 재는 것처럼 하면서 1분간 관찰한다",
+            "호흡이 얕으면 알아서 깊게 쉬도록 교육한다",
+            "측정 전에 3분간 계단을 오르내리게 한다",
+            "호흡수는 의식이 없는 대상자에서는 측정하지 않는다"
+          ],
+          answer: 1,
+          explanation: "호흡은 스스로 조절할 수 있어 대상자가 의식하면 실제와 달라집니다. 맥박을 재는 것처럼 손목에 손을 대고 가슴의 오르내림을 보며 1분간 횟수와 깊이·규칙성을 함께 관찰합니다.",
+          tip: "호흡은 '맥박 재는 척' 하며 1분 · 깊이·규칙성도 함께"
+        },
+        {
+          id: "kna-36",
+          subject: "기초간호학개요",
+          topic: "활력징후",
+          type: "mcq",
+          stem: "직장 체온 측정을 피해야 하는 대상자는?",
+          choices: [
+            "의식이 명료한 성인",
+            "설사가 심하거나 항문 수술을 받은 대상자",
+            "고혈압 약을 복용 중인 대상자",
+            "최근 감기로 기침을 한 대상자",
+            "보행이 가능한 노인"
+          ],
+          answer: 1,
+          explanation: "직장 체온은 항문 주변에 상처가 있거나 설사가 심한 경우, 항문 수술 직후에는 점막 손상과 감염 위험이 있어 피합니다. 이때는 액와나 고막 체온을 이용합니다.",
+          tip: "직장 체온 금기 = 설사 · 항문 수술 · 항문 상처"
+        },
+        {
+          id: "kna-37",
+          subject: "기초간호학개요",
+          topic: "배설간호",
+          type: "mcq",
+          stem: "성인에게 글리세린 관장액을 넣을 때 가장 알맞은 체위는?",
+          choices: [
+            "앙와위로 똑바로 눕힌다",
+            "왼쪽을 아래로 하고 무릎을 굽힌 측위",
+            "엎드린 자세(복위)",
+            "머리를 낮춘 트렌델렌버그 체위",
+            "앉은 자세로 등을 세운다"
+          ],
+          answer: 1,
+          explanation: "관장액이 잘 들어가고 대장을 따라 퍼지도록 왼쪽을 아래로 한 측위에서 무릎을 굽힙니다. 관장 후에는 5~10분 정도 참게 하고 배변을 돕습니다.",
+          tip: "관장 = 왼쪽 아래 측위 · 무릎 굽히기 · 5~10분 참기"
+        },
+        {
+          id: "kna-38",
+          subject: "기초간호학개요",
+          topic: "수분·전해질",
+          type: "mcq",
+          stem: "하지 부종이 있는 대상자의 간호로 가장 옳은 것은?",
+          choices: [
+            "부종 부위를 자주 눌러 확인하고, 눌린 자리가 들어가면 부종으로 본다",
+            "부종이 있는 다리를 심장보다 낮게 늘어뜨린다",
+            "부종 부위를 마사지해 물을 밀어낸다",
+            "수분 섭취를 완전히 금지한다",
+            "부종이 있으면 소변량은 확인하지 않아도 된다"
+          ],
+          answer: 0,
+          explanation: "함요부종은 부종 부위를 몇 초간 눌렀을 때 자리가 들어가는 것으로 확인합니다. 다리를 심장보다 높이 올려 주고, 소변량과 체중을 기록하며 수분·염분 섭취는 처방에 따릅니다.",
+          tip: "부종 = 눌러서 함요 확인 · 다리 올리기 · 소변량·체중 기록"
+        },
+{
+          id: "kna-39",
+          subject: "기초간호학개요",
+          topic: "감염관리",
+          type: "mcq",
+          stem: "메티실린 내성 황색포도알균(MRSA)에 감염된 대상자를 간호할 때 옳은 것은?",
+          choices: [
+            "손위생 없이 장갑만 새로 끼면 된다",
+            "장갑과 가운을 착용하고 대상자 전후 손위생을 하며 전용 물품을 사용한다",
+            "같은 병실의 다른 대상자와 물품을 함께 쓴다",
+            "상처 드레싱은 복도에서 시행한다",
+            "격리 중에는 체온 측정을 하지 않는다"
+          ],
+          answer: 1,
+          explanation: "MRSA는 접촉으로 옮는 대표적인 병원체로 접촉주의 격리를 합니다. 장갑·가운을 착용하고 대상자 접촉 전후 손위생을 하며, 혈압계·체온계 같은 물품은 전용으로 사용합니다.",
+          tip: "MRSA = 접촉주의 · 장갑+가운 · 전용 물품 · 손위생"
+        },
+        {
+          id: "kna-40",
+          subject: "보건간호학개요",
+          topic: "모자보건",
+          type: "mcq",
+          stem: "임신 초기 산모에게 특히 강조해야 하는 영양소와 그 이유로 옳은 것은?",
+          choices: [
+            "엽산 — 신경관 결손을 예방한다",
+            "철분 — 태아의 뼈를 만든다",
+            "칼슘 — 임신성 당뇨를 예방한다",
+            "비타민 A — 유산을 막는다",
+            "나트륨 — 부종을 예방한다"
+          ],
+          answer: 0,
+          explanation: "엽산은 임신 초기 태아의 신경관 형성에 관여해 신경관 결손을 예방합니다. 철분은 빈혈 예방, 칼슘은 뼈 형성에 필요하며, 비타민 A는 과량 섭취 시 기형 위험이 있어 주의합니다.",
+          tip: "임신 초기 = 엽산(신경관) · 후기 = 철분(빈혈)"
+        },
+        {
+          id: "kna-41",
+          subject: "보건간호학개요",
+          topic: "모자보건",
+          type: "mcq",
+          stem: "임신 32주 산모가 갑자기 심한 두통과 시야가 흐려진다고 한다. 가장 적절한 간호는?",
+          choices: [
+            "피로 때문이라며 안정만 권한다",
+            "전자간증을 의심해 즉시 의료기관 진료를 받도록 하고 혈압을 확인한다",
+            "물을 많이 마시게 한다",
+            "진통제를 먹이고 다음 정기검진까지 기다린다",
+            "운동을 해서 기분을 전환하게 한다"
+          ],
+          answer: 1,
+          explanation: "임신 후반의 심한 두통, 시야 흐림, 상복부 통증, 손발 부종은 전자간증(임신성 고혈압)의 위험 신호입니다. 경련으로 진행할 수 있어 혈압을 확인하고 즉시 진료를 받도록 합니다.",
+          tip: "임신 후반 두통·시야흐림·부종 = 전자간증 · 즉시 진료"
+        },
+        {
+          id: "kna-42",
+          subject: "보건간호학개요",
+          topic: "모자보건",
+          type: "mcq",
+          stem: "신생아의 제대(배꼽) 관리로 가장 옳은 것은?",
+          choices: [
+            "목욕 후 제대를 물에 담가 씻는다",
+            "제대를 건조하게 유지하고 잘린 끝이 떨어질 때까지 관찰한다",
+            "제대 위에 기저귀를 덮어 눌러 준다",
+            "제대에서 냄새가 나도 정상이므로 그대로 둔다",
+            "떨어지기 전에 억지로 잡아당긴다"
+          ],
+          answer: 1,
+          explanation: "제대는 감염에 취약하므로 청결하고 건조하게 유지하며, 기저귀를 접어 제대를 덮지 않습니다. 붉게 붓거나 고름·냄새·출혈이 있으면 감염을 의심해 즉시 진료를 받도록 합니다.",
+          tip: "제대 = 건조·청결 · 기저귀 접어 노출 · 붓고 고름이면 진료"
+        },
+        {
+          id: "kna-43",
+          subject: "보건간호학개요",
+          topic: "예방접종",
+          type: "mcq",
+          stem: "영유아 예방접종에 대한 설명으로 옳은 것은?",
+          choices: [
+            "B형간염 1차는 출생 직후 가능한 한 빨리 접종한다",
+            "BCG는 만 1세가 지나야 접종할 수 있다",
+            "예방접종 후에는 38.5도 이상의 발열이 있어도 그대로 둔다",
+            "감기 기운이 있으면 모든 예방접종을 영구히 금지한다",
+            "예방접종 기록은 보호자가 보관하지 않아도 된다"
+          ],
+          answer: 0,
+          explanation: "B형간염 1차는 출생 직후(24시간 이내) 접종해 산모로부터의 감염을 줄입니다. 접종 후 발열·경련 같은 이상 반응이 있으면 의료기관에 알리고, 예방접종 기록은 성장 과정에서 계속 필요합니다.",
+          tip: "B형간염 1차 = 출생 직후 · 접종기록은 계속 보관"
+        },
+        {
+          id: "kna-44",
+          subject: "보건간호학개요",
+          topic: "모자보건",
+          type: "mcq",
+          stem: "모유수유를 하는 산모에게 교육할 내용으로 가장 옳은 것은?",
+          choices: [
+            "수유 중에는 물을 마시지 않는다",
+            "수유 후에는 아기를 세워 안고 트림을 시킨다",
+            "유방이 단단하게 부어도 그대로 두고 참는다",
+            "수유 간격은 6시간마다로 정해 두고 지킨다",
+            "아기가 젖을 물면 아픈 것은 정상이라 계속 참는다"
+          ],
+          answer: 1,
+          explanation: "수유 후에는 아기를 세워 안고 등을 가볍게 두드려 트림을 시켜 게워질 것에 대비합니다. 유방이 단단하게 부으면 유방울혈이므로 부드럽게 짜내고, 수유 시 심한 통증은 젖물림 자세를 확인합니다.",
+          tip: "수유 후 = 트림 · 유방울혈은 덜어내기 · 통증은 자세 확인"
+        },
+        {
+          id: "kna-45",
+          subject: "보건간호학개요",
+          topic: "산업보건",
+          type: "mcq",
+          stem: "분진이 많은 작업장에서 일하는 근로자에게 나타날 수 있는 직업병은?",
+          choices: ["진폐증", "소음성 난청", "금속열", "일광피부염", "잠수병"],
+          answer: 0,
+          explanation: "분진을 오래 들이마시면 폐에 먼지가 쌓여 진폐증(규폐증 등)이 생깁니다. 소음성 난청은 소음, 금속열은 금속 흄, 잠수병은 압력 변화가 원인입니다.",
+          tip: "분진 = 진폐증 · 소음 = 난청 · 압력 = 잠수병"
+        },
+        {
+          id: "kna-46",
+          subject: "보건간호학개요",
+          topic: "노인보건",
+          type: "mcq",
+          stem: "치매를 조기에 발견하려는 목적으로 가장 알맞은 것은?",
+          choices: [
+            "노인의 기억력 저하를 개인차라며 넘긴다",
+            "반복되는 질문, 길 잃음 같은 변화가 있으면 선별검사를 권한다",
+            "치매는 치료가 안 되므로 진단하지 않는 것이 낫다",
+            "건망증은 정상 노화이므로 검진 대상에서 제외한다",
+            "치매 진단은 가족이 결정한다"
+          ],
+          answer: 1,
+          explanation: "치매는 조기에 발견할수록 진행을 늦추고 대비할 수 있습니다. 같은 질문을 반복하거나 약속을 잊고 길을 잃는 등 일상생활의 변화가 있으면 인지 선별검사를 권합니다.",
+          tip: "치매 = 조기 발견이 핵심 · 반복 질문·길 잃음은 신호"
+        },
+        {
+          id: "kna-47",
+          subject: "보건간호학개요",
+          topic: "학교보건",
+          type: "mcq",
+          stem: "학교에서 전염성이 높은 감염병에 걸린 학생을 관리하는 방법으로 옳은 것은?",
+          choices: [
+            "열이 내리면 진단과 관계없이 바로 등교시킨다",
+            "담임교사만 알고 보건교사에게는 알리지 않는다",
+            "질병별로 정해진 등교 중지 기간을 지키게 하고 보건교사에게 보고한다",
+            "같은 반 학생에게는 알리지 않고 방치한다",
+            "예방접종력은 확인하지 않는다"
+          ],
+          answer: 2,
+          explanation: "감염병별로 등교 중지 기준이 정해져 있어 그 기간을 지켜야 합니다. 발생 사실은 보건교사에게 알려 접촉자 관리와 교실 소독 같은 추가 조치를 하도록 합니다.",
+          tip: "학교 감염병 = 등교 중지 기간 준수 · 보건교사 보고"
+        },
+        {
+          id: "kna-48",
+          subject: "보건간호학개요",
+          topic: "정신보건",
+          type: "mcq",
+          stem: "불안이 심한 대상자에게 시행할 간호로 가장 옳은 것은?",
+          choices: [
+            "불안의 원인을 함께 찾아보고 편안한 환경을 마련한다",
+            "불안을 느끼지 말라고 단호하게 지시한다",
+            "자극이 많은 곳에서 대화를 오래 나눈다",
+            "진정제를 간호조무사가 임의로 투여한다",
+            "불안하다는 말은 무시하고 화제를 돌린다"
+          ],
+          answer: 0,
+          explanation: "불안은 원인을 함께 찾고 안전한 환경과 차분한 대화로 낮춰 줍니다. 약물은 의사의 처방과 간호사의 지도에 따라 투여하며, 감정을 무시하거나 지시로 억누르면 오히려 심해집니다.",
+          tip: "불안 = 원인 찾기 · 편안한 환경 · 차분한 대화"
+        },
+{
+          id: "kna-49",
+          subject: "공중보건학개론",
+          topic: "역학",
+          type: "mcq",
+          stem: "인구 5,000명인 지역에서 현재 질병 A를 앓고 있는 사람이 150명이다. 인구 1,000명당 유병률은?",
+          choices: ["3명", "15명", "30명", "150명", "300명"],
+          answer: 2,
+          explanation: "유병률 = 현재 환자 수 ÷ 총 인구 × 1,000 = 150 ÷ 5,000 × 1,000 = 30명입니다. 새로 발생한 사람을 세는 발생률과 구분합니다.",
+          tip: "유병률 = 지금 앓는 사람 · 발생률 = 새로 생긴 사람"
+        },
+        {
+          id: "kna-50",
+          subject: "공중보건학개론",
+          topic: "역학",
+          type: "mcq",
+          stem: "역학 연구 방법에 대한 설명으로 옳은 것은?",
+          choices: [
+            "코호트 연구는 질병이 생긴 사람과 생기지 않은 사람을 나누어 과거의 원인을 거슬러 본다",
+            "코호트 연구는 원인에 노출된 집단과 노출되지 않은 집단을 추적해 질병 발생을 비교한다",
+            "환자대조군 연구는 먼저 결과를 정해 놓고 원인을 제거한다",
+            "실험 연구는 관찰만 하고 아무것도 조작하지 않는다",
+            "단면 연구로는 유병률을 구할 수 없다"
+          ],
+          answer: 1,
+          explanation: "코호트 연구는 원인(노출)을 먼저 정하고 두 집단을 추적해 발생률을 비교합니다. 환자대조군 연구는 질병이 있는 사람과 없는 사람을 골라 과거의 노출을 거슬러 비교합니다.",
+          tip: "코호트 = 원인 먼저, 앞으로 추적 · 환자대조군 = 결과 먼저, 과거로"
+        },
+        {
+          id: "kna-51",
+          subject: "공중보건학개론",
+          topic: "감염병 관리",
+          type: "mcq",
+          stem: "감염병의 예방 및 관리에 관한 법률상 제2급 감염병에 해당하는 것은?",
+          choices: ["결핵", "에볼라바이러스병", "B형간염", "말라리아", "수족구병"],
+          answer: 0,
+          explanation: "결핵·수두·홍역·콜레라 등은 제2급 감염병으로 발생 시 24시간 이내에 신고합니다. 에볼라바이러스병은 제1급, B형간염·말라리아는 제3급, 수족구병은 제4급입니다.",
+          tip: "1급 즉시 · 2·3급 24시간 이내 · 4급 7일 이내"
+        },
+        {
+          id: "kna-52",
+          subject: "공중보건학개론",
+          topic: "소독과 멸균",
+          type: "mcq",
+          stem: "고압증기멸균기의 표준 조건으로 가장 옳은 것은?",
+          choices: [
+            "약 121도, 1.5기압에서 15분 이상",
+            "약 60도, 1기압에서 10분",
+            "약 180도 건조열에서 5분",
+            "알코올에 3분간 담근다",
+            "자외선에 30분간 비춘다"
+          ],
+          answer: 0,
+          explanation: "고압증기멸균은 약 121도·1.5기압에서 15분 이상, 또는 132도에서 4분 정도로 포자까지 죽일 수 있는 가장 확실한 멸균법입니다. 날카로운 기구는 손상될 수 있어 다른 방법을 씁니다.",
+          tip: "고압증기 = 121도·15분 · 포자까지 사멸"
+        },
+        {
+          id: "kna-53",
+          subject: "공중보건학개론",
+          topic: "환경보건",
+          type: "mcq",
+          stem: "하천이나 호수가 부영양화되는 주된 원인 물질은?",
+          choices: ["질소와 인", "납과 수은", "일산화탄소", "잔류염소", "미세 플라스틱"],
+          answer: 0,
+          explanation: "생활하수·비료 등으로 질소와 인이 늘어나면 조류가 과다하게 번식하는 부영양화가 생깁니다. 이 때문에 물 속 산소가 부족해져 물고기가 폐사합니다.",
+          tip: "부영양화 = 질소·인 → 조류 번식 → 산소 부족"
+        },
+        {
+          id: "kna-54",
+          subject: "공중보건학개론",
+          topic: "환경보건",
+          type: "mcq",
+          stem: "광화학 스모그의 발생 원인으로 가장 옳은 것은?",
+          choices: [
+            "자동차 배기가스의 질소산화물과 탄화수소가 햇빛과 반응한다",
+            "석탄 연소로 생긴 아황산가스가 수증기와 만난다",
+            "실내 곰팡이가 번식한다",
+            "토양의 중금속이 바람에 날린다",
+            "냉매 가스가 성층권에 도달한다"
+          ],
+          answer: 0,
+          explanation: "광화학 스모그는 자동차 배기가스의 질소산화물·탄화수소가 강한 햇빛과 반응해 오존 등 자극성 물질을 만드는 것입니다. 눈·목 자극과 호흡기 질환을 일으킵니다.",
+          tip: "광화학 스모그 = 자동차 배기가스 + 햇빛 → 오존"
+        },
+        {
+          id: "kna-55",
+          subject: "공중보건학개론",
+          topic: "식품위생",
+          type: "mcq",
+          stem: "달걀이나 덜 익힌 가금육으로 감염될 수 있는 식중독 원인균은?",
+          choices: ["살모넬라균", "포도알균", "보툴리누스균", "장염비브리오균", "클로스트리디움 퍼프린젠스균"],
+          answer: 0,
+          explanation: "살모넬라균은 달걀·닭고기 등 가금류 식품과 관련이 깊어 충분히 익혀 먹고 조리 후 손 씻기가 중요합니다. 장염비브리오균은 어패류, 보툴리누스균은 통조림·절임류와 관련됩니다.",
+          tip: "살모넬라 = 달걀·닭고기 · 비브리오 = 어패류"
+        },
+        {
+          id: "kna-56",
+          subject: "공중보건학개론",
+          topic: "보건행정",
+          type: "mcq",
+          stem: "보건소의 업무로 가장 옳은 것은?",
+          choices: [
+            "지역 주민의 예방접종·방역·건강증진 같은 일차보건의료를 담당한다",
+            "3차 진료가 필요한 중증 수술만 담당한다",
+            "의약품을 제조해 판매한다",
+            "의료인의 면허를 발급한다",
+            "건강보험료를 부과하고 징수한다"
+          ],
+          answer: 0,
+          explanation: "보건소는 지역 주민을 대상으로 예방접종, 감염병 관리, 만성질환 관리, 모자보건, 건강증진 등 일차보건의료를 담당합니다. 건강보험료는 국민건강보험공단이 부과합니다.",
+          tip: "보건소 = 지역 일차보건의료 · 예방접종·방역·건강증진"
+        },
+        {
+          id: "kna-57",
+          subject: "공중보건학개론",
+          topic: "보건통계",
+          type: "mcq",
+          stem: "합계출산율에 대한 설명으로 옳은 것은?",
+          choices: [
+            "한 해 태어난 출생아 수를 총 인구로 나눈 값이다",
+            "여성 1명이 가임기 동안 낳을 것으로 예상되는 평균 자녀 수이다",
+            "출생아 중 남아의 비율을 나타낸다",
+            "사망아 수를 출생아 수로 나눈 값이다",
+            "인구 1,000명당 혼인 건수이다"
+          ],
+          answer: 1,
+          explanation: "합계출산율은 가임기 여성 1명이 평생 낳을 것으로 예상되는 평균 자녀 수로, 연령별 출산율을 모두 더해 구합니다. 조출생률은 한 해 출생아 수를 인구로 나눈 값입니다.",
+          tip: "합계출산율 = 여성 1명이 낳을 평균 자녀 수"
+        },
+        {
+          id: "kna-58",
+          subject: "공중보건학개론",
+          topic: "건강증진",
+          type: "mcq",
+          stem: "국민건강증진법에 따른 사업으로 가장 옳은 것은?",
+          choices: [
+            "금연구역 지정과 흡연 예방 교육",
+            "감염병 환자의 강제 격리",
+            "의료기관의 진료비 고지",
+            "의약품의 품질 검사",
+            "장기요양등급 판정"
+          ],
+          answer: 0,
+          explanation: "국민건강증진법은 금연, 절주, 영양·운동 같은 건강생활 실천 사업과 금연구역 지정을 규정합니다. 감염병 격리는 감염병예방법, 장기요양등급은 노인장기요양보험법에 따릅니다.",
+          tip: "건강증진법 = 금연·절주·운동·영양"
+        },
+        {
+          id: "kna-59",
+          subject: "의료관계법규",
+          topic: "의료법",
+          type: "mcq",
+          stem: "의료법상 의료행위를 할 수 있는 사람으로 옳은 것은?",
+          choices: [
+            "의료인 면허를 가진 의사·치과의사·한의사·조산사·간호사",
+            "간호조무사 자격증만 있으면 누구나",
+            "응급상황에서는 자격과 관계없이 누구나 진단할 수 있다",
+            "약사 면허가 있으면 진료할 수 있다",
+            "보건교육을 이수하면 진료할 수 있다"
+          ],
+          answer: 0,
+          explanation: "의료행위는 의료인 면허를 가진 사람만 할 수 있습니다. 간호조무사는 간호사의 지도 아래 간호보조·진료보조 업무를 하며, 무면허 의료행위는 처벌 대상입니다.",
+          tip: "의료행위 = 면허 있는 의료인만 · 간호조무사는 보조"
+        },
+        {
+          id: "kna-60",
+          subject: "의료관계법규",
+          topic: "의료법",
+          type: "mcq",
+          stem: "의료법상 환자의 진료기록을 열람하거나 사본을 받을 수 있는 사람으로 옳은 것은?",
+          choices: [
+            "환자 본인과 배우자, 직계존속·비속",
+            "환자의 친구",
+            "같은 병동에 입원한 다른 환자",
+            "환자가 다니는 직장의 동료",
+            "누구든 신분증만 있으면 가능하다"
+          ],
+          answer: 0,
+          explanation: "진료기록 열람·사본 요청은 환자 본인, 배우자, 직계존속·비속, 배우자의 직계존속 등 정해진 사람이 할 수 있습니다. 그 밖의 사람은 환자의 동의가 있어야 합니다.",
+          tip: "진료기록 = 본인·배우자·직계(존속·비속) · 그 외는 동의"
+        },
+        {
+          id: "kna-61",
+          subject: "의료관계법규",
+          topic: "의료법",
+          type: "mcq",
+          stem: "의료법상 금지되는 의료광고에 해당하는 것은?",
+          choices: [
+            "치료 효과를 보장하거나 다른 의료기관을 비방하는 광고",
+            "의료기관의 명칭과 진료과목을 알리는 광고",
+            "진료 시간과 위치를 안내하는 광고",
+            "의료인의 성명과 전문과목을 표시하는 광고",
+            "예방접종 일정을 안내하는 광고"
+          ],
+          answer: 0,
+          explanation: "치료 효과를 보장하거나 부작용을 숨기는 광고, 다른 의료기관·의료인을 비방하는 광고, 환자를 유인할 목적의 과장 광고는 금지됩니다. 명칭·진료과목·위치 안내는 허용됩니다.",
+          tip: "광고 금지 = 효과 보장 · 비방 · 과장·유인"
+        },
+        {
+          id: "kna-62",
+          subject: "의료관계법규",
+          topic: "감염병 관리",
+          type: "mcq",
+          stem: "법정감염병 환자가 발생했을 때 간호조무사의 행동으로 가장 옳은 것은?",
+          choices: [
+            "환자와 가족에게만 알리고 의료인에게는 알리지 않는다",
+            "즉시 의사·간호사에게 알려 정해진 절차에 따라 신고되도록 한다",
+            "신고는 간호조무사가 직접 하지 않으면 효력이 없다",
+            "다음 달 건강검진 때 함께 보고한다",
+            "감염병은 신고 대상이 아니다"
+          ],
+          answer: 1,
+          explanation: "법정감염병은 의료인이 진단하면 정해진 기한 안에 신고해야 합니다. 간호조무사는 감염병이 의심되는 상황을 확인하면 즉시 의사·간호사에게 알려 신고와 격리 같은 조치가 이뤄지도록 합니다.",
+          tip: "감염병 의심 = 즉시 보고 · 신고는 의료인·기관장"
+        },
+        {
+          id: "kna-63",
+          subject: "의료관계법규",
+          topic: "응급의료법",
+          type: "mcq",
+          stem: "응급의료에 관한 법률상 응급상황에서 응급처치를 한 사람에 대한 설명으로 옳은 것은?",
+          choices: [
+            "고의나 중대한 과실이 없으면 손해배상 책임을 지지 않는다",
+            "결과가 나쁘면 언제나 책임을 진다",
+            "의료인이 아니면 응급처치를 해서는 안 된다",
+            "응급처치는 반드시 병원 안에서만 할 수 있다",
+            "보호자가 동의해야만 심폐소생술을 할 수 있다"
+          ],
+          answer: 0,
+          explanation: "응급의료법은 응급상황에서 선의로 응급처치를 한 사람이 고의·중과실이 없으면 손해배상 책임을 지지 않도록 정하고 있습니다. 그래서 일반인도 주저 없이 심폐소생술을 할 수 있습니다.",
+          tip: "선의의 응급처치 = 고의·중과실 없으면 면책"
+        },
+        {
+          id: "kna-64",
+          subject: "의료관계법규",
+          topic: "약사법",
+          type: "mcq",
+          stem: "약사법상 전문의약품에 대한 설명으로 옳은 것은?",
+          choices: [
+            "처방전 없이 누구나 약국에서 살 수 있다",
+            "의사·치과의사·한의사의 처방전이 있어야 조제·판매할 수 있다",
+            "편의점에서 판매할 수 있다",
+            "간호조무사가 처방할 수 있다",
+            "유효기간이 지나도 계속 판매할 수 있다"
+          ],
+          answer: 1,
+          explanation: "전문의약품은 의사·치과의사·한의사의 처방전에 따라 조제·판매합니다. 처방전 없이 판매하거나 유효기간이 지난 의약품을 판매하면 처벌 대상입니다.",
+          tip: "전문의약품 = 처방전 필수 · 일반의약품 = 처방 없이 가능"
+        },
+        {
+          id: "kna-65",
+          subject: "의료관계법규",
+          topic: "의료법",
+          type: "mcq",
+          stem: "의료법상 의료인의 진료 거부에 대한 설명으로 옳은 것은?",
+          choices: [
+            "의료인은 정당한 사유 없이 진료 요청을 거부할 수 없다",
+            "바쁘면 언제든 진료를 거부할 수 있다",
+            "응급환자는 거부해도 벌금이 없다",
+            "진료 거부는 의료인의 자유로운 권리이다",
+            "진료 거부는 환자가 요청할 때만 문제가 된다"
+          ],
+          answer: 0,
+          explanation: "의료인은 정당한 사유 없이 진료를 거부하거나 진료를 중단할 수 없습니다. 특히 응급환자를 이유 없이 거부·지연하면 응급의료법에 따라 처벌받을 수 있습니다.",
+          tip: "진료 거부 = 정당한 사유 없으면 금지"
+        },
+{
+          id: "kna-66",
+          subject: "실기",
+          topic: "근육주사",
+          type: "mcq",
+          stem: "그림 A~D 중 성인 둔부 근육주사 부위로 가장 안전한 곳은?",
+          diagram: `<svg viewBox="0 0 320 178" role="img" aria-label="둔부 근육주사 부위">
+  <rect x="0" y="0" width="320" height="178" rx="12" fill="#ffffff"/>
+  <ellipse cx="160" cy="92" rx="104" ry="62" fill="#fbeae0" stroke="#c9a99a" stroke-width="1.6"/>
+  <path d="M160 32 V152" stroke="#c9d9e6" stroke-width="1.4" stroke-dasharray="5 5"/>
+  <path d="M58 92 H262" stroke="#c9d9e6" stroke-width="1.4" stroke-dasharray="5 5"/>
+  <circle cx="214" cy="60" r="11" fill="#1fc8a9"/><text x="214" y="64" font-size="10" fill="#ffffff" text-anchor="middle" font-family="sans-serif" font-weight="800">A</text>
+  <circle cx="160" cy="92" r="11" fill="#0e2740"/><text x="160" y="96" font-size="10" fill="#ffffff" text-anchor="middle" font-family="sans-serif" font-weight="800">B</text>
+  <circle cx="106" cy="126" r="11" fill="#0e2740"/><text x="106" y="130" font-size="10" fill="#ffffff" text-anchor="middle" font-family="sans-serif" font-weight="800">C</text>
+  <circle cx="106" cy="60" r="11" fill="#0e2740"/><text x="106" y="64" font-size="10" fill="#ffffff" text-anchor="middle" font-family="sans-serif" font-weight="800">D</text>
+  <circle cx="214" cy="126" r="11" fill="#0e2740"/><text x="214" y="130" font-size="10" fill="#ffffff" text-anchor="middle" font-family="sans-serif" font-weight="800">E</text>
+  <text x="160" y="170" font-size="9" fill="#74899c" text-anchor="middle" font-family="sans-serif">점선: 둔부를 나눈 기준선</text>
+</svg>`,
+          diagramCaption: "엉덩이를 가로·세로로 나눈 구역에 A~E 지점을 표시했습니다.",
+          choices: [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          answer: 0,
+          explanation: "둔부 근육주사는 엉덩이의 위바깥쪽 1/4(A)에 놓아 좌골신경과 큰 혈관을 피합니다. 가운데나 아래쪽은 신경·혈관 손상 위험이 큽니다.",
+          tip: "둔부 주사 = 위바깥쪽 1/4 · 좌골신경 피하기"
+        },
+        {
+          id: "kna-67",
+          subject: "실기",
+          topic: "정맥수액",
+          type: "mcq",
+          stem: "그림의 A~D에 대한 설명으로 가장 옳은 것은?",
+          diagram: `<svg viewBox="0 0 320 190" role="img" aria-label="정맥 수액 장치">
+  <rect x="0" y="0" width="320" height="190" rx="12" fill="#ffffff"/>
+  <rect x="36" y="24" width="74" height="86" rx="12" fill="#eaf4fb" stroke="#4f7fae" stroke-width="1.8"/>
+  <path d="M38 74 H108 V100 Q108 108 100 108 H46 Q38 108 38 100 Z" fill="#cfe3f2" stroke="none"/>
+  <rect x="62" y="110" width="22" height="30" rx="7" fill="#ffffff" stroke="#4f7fae" stroke-width="1.8"/>
+  <path d="M68 122 H78 V138 H68 Z" fill="#8fbcd8"/>
+  <path d="M73 140 V158 Q73 166 82 166 H236" stroke="#8fa6b8" stroke-width="3" fill="none"/>
+  <path d="M236 166 H292" stroke="#e6cfc2" stroke-width="26" stroke-linecap="round"/>
+  <path d="M226 166 L236 154" stroke="#c25a52" stroke-width="3"/>
+  <circle cx="73" cy="60" r="0" fill="none"/>
+  <text x="73" y="66" font-size="11" fill="#0e2740" text-anchor="middle" font-family="sans-serif" font-weight="800">A</text>
+  <text x="120" y="130" font-size="11" fill="#0e2740" text-anchor="middle" font-family="sans-serif" font-weight="800">B</text>
+  <text x="236" y="140" font-size="11" fill="#0e2740" text-anchor="middle" font-family="sans-serif" font-weight="800">C</text>
+  <text x="160" y="158" font-size="11" fill="#0e2740" text-anchor="middle" font-family="sans-serif" font-weight="800">D</text>
+  <text x="73" y="126" font-size="0" fill="#0e2740">·</text>
+</svg>`,
+          diagramCaption: "A는 수액백, B는 점적통, C는 정맥 천자 부위, D는 수액 튜브입니다.",
+          choices: [
+            "A는 정맥 천자 부위보다 60~90cm 높게 유지한다",
+            "B는 공기가 들어가지 않도록 완전히 비워 둔다",
+            "C는 소독하지 않고 다시 꽂아도 된다",
+            "D는 팔보다 높게 올려 두어야 한다",
+            "A는 천자 부위보다 낮게 내려 두어야 한다"
+          ],
+          answer: 0,
+          explanation: "수액백은 중력으로 수액이 들어가도록 천자 부위보다 60~90cm 높게 답니다. 점적통은 1/2~2/3 정도 채워 공기 유입을 막고, 천자 부위는 무균적으로 관리하며 튜브가 꺾이거나 팔보다 높이 올라가지 않게 합니다.",
+          tip: "수액백 = 천자부위 60~90cm 위 · 점적통 1/2~2/3"
+        },
+        {
+          id: "kna-68",
+          subject: "실기",
+          topic: "심폐소생술",
+          type: "mcq",
+          stem: "그림 A~C 중 성인 심폐소생술에서 가슴압박을 하는 손의 위치로 옳은 것은?",
+          diagram: `<svg viewBox="0 0 320 156" role="img" aria-label="가슴압박 손 위치 세 가지">
+  <rect x="0" y="0" width="320" height="156" rx="12" fill="#ffffff"/>
+  <g fill="#f7fafd" stroke="#0e2740" stroke-width="1.4">
+    <path d="M26 34 q22 -10 44 0 v78 q0 8 -8 8 h-28 q-8 0 -8 -8 z"/>
+    <path d="M130 34 q22 -10 44 0 v78 q0 8 -8 8 h-28 q-8 0 -8 -8 z"/>
+    <path d="M234 34 q22 -10 44 0 v78 q0 8 -8 8 h-28 q-8 0 -8 -8 z"/>
+  </g>
+  <g stroke="#c9d9e6" stroke-width="1.2" stroke-dasharray="4 3">
+    <path d="M48 42 V114"/><path d="M152 42 V114"/><path d="M256 42 V114"/>
+  </g>
+  <circle cx="48" cy="56" r="9" fill="#0e2740"/>
+  <text x="48" y="60" font-size="9" fill="#ffffff" text-anchor="middle" font-family="sans-serif" font-weight="800">A</text>
+  <circle cx="152" cy="106" r="9" fill="#0e2740"/>
+  <text x="152" y="110" font-size="9" fill="#ffffff" text-anchor="middle" font-family="sans-serif" font-weight="800">B</text>
+  <circle cx="256" cy="90" r="9" fill="#1fc8a9"/>
+  <text x="256" y="94" font-size="9" fill="#ffffff" text-anchor="middle" font-family="sans-serif" font-weight="800">C</text>
+  <g font-size="8.5" font-family="sans-serif" fill="#74899c" text-anchor="middle"><text x="48" y="136">위쪽</text><text x="152" y="136">가운데</text><text x="256" y="136">아래쪽</text></g>
+  <g font-size="11" font-family="sans-serif" font-weight="800" fill="#0e2740" text-anchor="middle">
+    <text x="48" y="150">A</text><text x="152" y="150">B</text><text x="256" y="150">C</text>
+  </g>
+</svg>`,
+          diagramCaption: "가슴뼈(점선)를 기준으로 손을 놓는 높이를 세 가지로 표시했습니다.",
+          choices: [
+            "A",
+            "B",
+            "C",
+            "A와 B 모두",
+            "세 곳 모두 가능하다"
+          ],
+          answer: 2,
+          explanation: "성인 가슴압박은 가슴뼈 아래쪽 1/3에 손꿈치를 대고 다른 손을 겹쳐, 깊이 약 5cm·분당 100~120회로 압박합니다. 명치를 누르면 간·위가 손상될 수 있습니다.",
+          tip: "압박 위치 = 가슴뼈 아래 1/3 · 명치는 금지"
+        },
+        {
+          id: "kna-69",
+          subject: "실기",
+          topic: "혈압 측정",
+          type: "mcq",
+          stem: "그림 A~D 중 혈압 커프를 감는 위치로 가장 옳은 것은?",
+          diagram: `<svg viewBox="0 0 320 156" role="img" aria-label="혈압 커프 위치 네 가지">
+  <rect x="0" y="0" width="320" height="156" rx="12" fill="#ffffff"/>
+  <path d="M28 86 H300" stroke="#e6cfc2" stroke-width="40" stroke-linecap="round"/>
+  <path d="M196 66 Q200 86 196 106" stroke="#d9b7a6" stroke-width="2" fill="none"/>
+  <rect x="140" y="66" width="36" height="40" rx="4" fill="#dbe9f5" stroke="#4f7fae" stroke-width="1.6"/>
+  <rect x="196" y="66" width="34" height="40" rx="4" fill="#dbe9f5" stroke="#4f7fae" stroke-width="1.6"/>
+  <rect x="252" y="66" width="30" height="40" rx="4" fill="#dbe9f5" stroke="#4f7fae" stroke-width="1.6"/>
+  <rect x="44" y="66" width="32" height="40" rx="4" fill="#dbe9f5" stroke="#4f7fae" stroke-width="1.6"/>
+  <g font-size="12" font-family="sans-serif" font-weight="800" fill="#ffffff" text-anchor="middle">
+    <text x="158" y="92">A</text><text x="213" y="92">B</text><text x="267" y="92">C</text><text x="60" y="92">D</text>
+  </g>
+  <g font-size="8.5" font-family="sans-serif" fill="#74899c" text-anchor="middle">
+    <text x="158" y="126">팔꿈치 위 2~3cm</text><text x="213" y="126">팔꿈치 관절</text><text x="267" y="126">손목</text><text x="60" y="126">어깨</text>
+  </g>
+  <text x="160" y="146" font-size="9" fill="#74899c" text-anchor="middle" font-family="sans-serif">점선: 팔꿈치 안쪽 주름</text>
+</svg>`,
+          diagramCaption: "같은 팔에 커프를 감을 수 있는 네 위치를 표시했습니다.",
+          choices: [
+            "A",
+            "B",
+            "C",
+            "D",
+            "A와 C 모두"
+          ],
+          answer: 0,
+          explanation: "커프는 팔꿈치 안쪽 주름에서 2~3cm 위에 감고, 커프 아래 가장자리와 주름 사이에 손가락이 들어갈 정도로 조입니다. 너무 아래나 위에 감으면 혈압이 실제와 다르게 측정됩니다.",
+          tip: "커프 = 팔꿈치 주름 2~3cm 위 · 팔은 심장 높이"
+        },
+        {
+          id: "kna-70",
+          subject: "실기",
+          topic: "무균술",
+          type: "mcq",
+          stem: "멸균 장갑을 끼는 방법으로 가장 옳은 것은?",
+          choices: [
+            "첫 장갑은 안쪽 커프를 잡아 끼고, 두 번째 장갑은 첫 장갑을 낀 손으로 바깥면을 잡아 끼운다",
+            "두 장갑 모두 바깥면을 맨손으로 잡고 끼운다",
+            "장갑을 낀 뒤 손을 비누로 씻는다",
+            "장갑 커프는 손목 아래로 내려 둔다",
+            "장갑을 낀 채로 문손잡이를 열어도 된다"
+          ],
+          answer: 0,
+          explanation: "첫 장갑은 안쪽(비멸균) 커프를 잡아 끼고, 두 번째는 이미 장갑을 낀 손으로 반대 장갑의 바깥면을 잡아 끼웁니다. 커프는 손목 위로 올리고, 장갑을 낀 손은 비멸균 표면을 만지지 않습니다.",
+          tip: "첫 장갑 안쪽 커프 · 두 번째 바깥면 · 커프는 위로"
+        },
+        {
+          id: "kna-71",
+          subject: "실기",
+          topic: "피내주사",
+          type: "mcq",
+          stem: "피내주사(예: 투베르쿨린 검사)에 대한 설명으로 옳은 것은?",
+          choices: [
+            "피부를 5~15도로 얕게 찔러 약액이 팽진을 만들도록 넣는다",
+            "90도로 깊게 찔러 근육에 넣는다",
+            "45도로 찔러 피하에 넣는다",
+            "주사 후 10분간 세게 문질러 준다",
+            "어른은 복부에만 놓는다"
+          ],
+          answer: 0,
+          explanation: "피내주사는 전완 안쪽처럼 살색이 밝은 곳에 5~15도 각도로 얕게 찔러 팽진이 생기게 합니다. 주사 후에는 문지르지 않고 결과 판독 시간(보통 48~72시간)을 안내합니다.",
+          tip: "피내 = 5~15도 · 전완 안쪽 · 팽진 확인 · 문지르지 않기"
+        },
+        {
+          id: "kna-72",
+          subject: "실기",
+          topic: "기도 흡인",
+          type: "mcq",
+          stem: "인공기도를 가진 대상자의 기도 흡인 간호로 가장 옳은 것은?",
+          choices: [
+            "흡인 시간은 1회 10~15초를 넘기지 않는다",
+            "흡인 전에는 산소를 끄고 한다",
+            "흡인관은 멸균 없이 재사용해도 된다",
+            "흡인 중 대상자가 기침하면 계속 깊이 밀어 넣는다",
+            "흡인 후에는 산소포화도를 확인하지 않는다"
+          ],
+          answer: 0,
+          explanation: "흡인은 저산소증을 일으킬 수 있어 1회 10~15초 이내로 짧게 하고, 흡인 전후 산소를 충분히 공급하며 산소포화도를 확인합니다. 흡인관은 무균적으로 다루고 대상자마다 새것을 사용합니다.",
+          tip: "흡인 = 10~15초 이내 · 전후 산소 · 무균 카테터"
+        },
+        {
+          id: "kna-73",
+          subject: "실기",
+          topic: "냉온요법",
+          type: "mcq",
+          stem: "온찜질을 해서는 안 되는 경우는?",
+          choices: [
+            "급성 염증으로 붓고 뜨거운 부위",
+            "월경통으로 배가 아픈 경우",
+            "근육이 뭉쳐 결리는 경우",
+            "만성 관절 통증",
+            "수술 후 장운동 회복을 돕는 경우"
+          ],
+          answer: 0,
+          explanation: "급성 염증·출혈·부종이 있는 부위에 온찜질을 하면 혈관이 확장되어 붓기와 출혈이 심해집니다. 이때는 냉찜질을 하고, 열감·발진·물집이 생기면 즉시 중단합니다.",
+          tip: "급성 염증·출혈 = 냉찜질 · 만성 통증 = 온찜질"
+        },
+        {
+          id: "kna-74",
+          subject: "실기",
+          topic: "상처 드레싱",
+          type: "mcq",
+          stem: "여러 대상자의 드레싱을 할 때 감염 예방을 위해 옳은 순서는?",
+          choices: [
+            "깨끗한 상처부터 하고 오염된 상처를 나중에 한다",
+            "오염된 상처부터 하고 깨끗한 상처를 나중에 한다",
+            "순서는 상관없이 가까운 대상자부터 한다",
+            "오염된 상처만 사람이 바뀌지 않고 연속해서 한다",
+            "드레싱 후에는 손위생을 하지 않는다"
+          ],
+          answer: 0,
+          explanation: "감염 위험을 줄이려면 깨끗한 상처(수술창 등)를 먼저, 오염된 상처(배액·괴사)를 나중에 드레싱합니다. 대상자마다 장갑을 바꾸고 드레싱 후 손위생을 합니다.",
+          tip: "드레싱 순서 = 깨끗한 상처 → 오염된 상처"
+        },
+        {
+          id: "kna-75",
+          subject: "실기",
+          topic: "검사물 채취",
+          type: "mcq",
+          stem: "요로감염 확인을 위한 중간뇨(clean catch) 채취 방법으로 옳은 것은?",
+          choices: [
+            "회음부를 앞에서 뒤로 닦은 뒤 소변을 조금 버리고 중간 부분을 받는다",
+            "처음 나오는 소변을 그대로 받는다",
+            "회음부를 닦지 않고 받는다",
+            "소변을 3시간 이상 참은 뒤 전부 모은다",
+            "생리 중에는 그대로 받아도 된다"
+          ],
+          answer: 0,
+          explanation: "중간뇨는 회음부 세척 후 첫 소변은 버리고 중간 소변을 멸균 용기에 받습니다. 처음 소변을 받으면 요도 주변 세균이 섞여 검사 결과가 틀어질 수 있습니다.",
+          tip: "중간뇨 = 회음부 세척 → 첫 소변 버리기 → 중간 소변"
+        },
+        {
+          id: "kna-76",
+          subject: "실기",
+          topic: "이동 돕기",
+          type: "mcq",
+          stem: "대상자가 계단을 오를 때(보조자 1명) 돕는 방법으로 가장 옳은 것은?",
+          choices: [
+            "대상자의 뒤에서 손을 잡아 주며 한 계단씩 오른다",
+            "대상자보다 앞에서 끌어당기며 오른다",
+            "대상자의 겨드랑이를 잡아 들어 올린다",
+            "대상을 업고 단숨에 오른다",
+            "계단에서는 잡지 말고 스스로 잡게 둔다"
+          ],
+          answer: 0,
+          explanation: "계단을 오를 때는 보조자가 뒤에서, 내려갈 때는 앞에서 대상자를 부축합니다. 한 번에 한 계단씩, 대상자의 속도에 맞추고 겨드랑이를 잡아 끄는 것은 어깨 손상을 일으킵니다.",
+          tip: "계단 = 오를 때 뒤에서 · 내려갈 때 앞에서 · 한 계단씩"
+        },
+        {
+          id: "kna-77",
+          subject: "실기",
+          topic: "위관영양",
+          type: "mcq",
+          stem: "위관영양을 할 때 가장 먼저 확인해야 할 것은?",
+          choices: [
+            "위관이 위에 제대로 들어가 있는지 확인한다",
+            "유동식을 100도로 뜨겁게 데운다",
+            "대상자를 반드시 앙와위로 눕힌다",
+            "유동식을 한꺼번에 빠르게 넣는다",
+            "영양 후 바로 흡인을 실시한다"
+          ],
+          answer: 0,
+          explanation: "관이 기도에 들어가 있으면 유동식이 폐로 들어가 위험하므로 관 위치를 먼저 확인합니다. 상체를 올린 자세에서 미지근한 유동식을 천천히 넣고, 영양 후에는 30분 정도 앉아 있게 합니다.",
+          tip: "위관영양 = 관 위치 확인 → 상체 올림 → 천천히 → 식후 30분"
+        },
+        {
+          id: "kna-78",
+          subject: "실기",
+          topic: "응급처치",
+          type: "mcq",
+          stem: "자동심장충격기(AED) 사용 순서로 가장 옳은 것은?",
+          choices: [
+            "심정지 확인 → 119 신고·AED 요청 → 패드 부착 → 심리 분석 중 접촉 금지 → 충격 → 즉시 가슴압박 재개",
+            "패드 부착 → 가슴압박 10분 → 심정지 확인",
+            "충격 후에는 1분간 대상자를 혼자 둔다",
+            "심리 분석 동안 가슴을 계속 압박한다",
+            "가슴이 젖었어도 닦지 않고 패드를 붙인다"
+          ],
+          answer: 0,
+          explanation: "의식·호흡을 확인해 심정지이면 119 신고와 AED를 요청하고, 가슴을 건조시킨 뒤 패드를 붙입니다. 심리 분석 중에는 모두 떨어지고, 충격 후에는 즉시 가슴압박을 다시 시작합니다.",
+          tip: "AED = 분석 중 접촉 금지 · 충격 후 바로 압박 재개"
+        },
+        {
+          id: "kna-79",
+          subject: "실기",
+          topic: "억제대",
+          type: "mcq",
+          stem: "신체 억제대를 적용한 대상자의 간호로 가장 옳은 것은?",
+          choices: [
+            "의사의 처방에 따라 최소한으로 적용하고 주기적으로 풀어 관찰한다",
+            "대상자가 조금 움직이면 바로 억제대를 적용한다",
+            "억제대를 묶은 뒤에는 관찰하지 않아도 된다",
+            "가족이 요청하면 간호조무사가 임의로 적용할 수 있다",
+            "억제 중에는 물을 마시게 하지 않는다"
+          ],
+          answer: 0,
+          explanation: "억제대는 다른 방법으로 안전을 지킬 수 없을 때 의사의 처방 아래 최소 시간만 적용하고, 피부·순환 상태를 자주 확인하며 정해진 간격으로 풀어 움직이게 합니다. 임의 적용과 방치는 인권 침해입니다.",
+          tip: "억제대 = 처방 필요 · 최소 시간 · 주기적으로 풀기·관찰"
+        },
+        {
+          id: "kna-80",
+          subject: "실기",
+          topic: "응급처치",
+          type: "mcq",
+          stem: "팔에서 출혈이 심한 대상자에게 가장 먼저 할 응급처치는?",
+          choices: [
+            "깨끗한 천으로 상처를 직접 눌러 압박한다",
+            "상처를 물로 오래 씻어 낸다",
+            "출혈 부위를 심장보다 낮게 내린다",
+            "지혈되기 전에 붕대를 자주 풀어 확인한다",
+            "상처 위에 연고를 바르고 그대로 둔다"
+          ],
+          answer: 0,
+          explanation: "심한 출혈에는 깨끗한 천이나 거즈로 상처를 직접 눌러 압박하고, 출혈 부위를 심장보다 높게 올립니다. 지혈 전에 자주 풀어 보면 다시 출혈하므로 그대로 두고 의료기관으로 이송합니다.",
+          tip: "출혈 = 직접 압박 · 부위 올리기 · 함부로 풀지 않기"
         }
       ]
     },
@@ -518,12 +1468,12 @@ window.QUIZ_DATA = {
       id: "ybs",
       name: "2027 요양보호사 CBT 모의고사",
       short: "요양보호사",
-      tag: "30문항 · 4영역 · 약 35분",
-      intro: "국시원 요양보호사 출제기준을 그대로 담았습니다. 요양보호개론·장기요양보험 6, 노인건강·치매 8, 요양보호 각론·실무 10, 응급·감염·노인권익 6문항. 실제 필기는 35문항·60점 이상 합격입니다.",
-      estimateMin: 35,
+      tag: "80문항 · 4영역 · 약 70분",
+      intro: "국시원 요양보호사 출제기준을 그대로 담았습니다. 요양보호개론·장기요양보험 20 · 노인건강·치매 20 · 요양보호 각론·실무 20 · 응급·감염·노인권익 20 = 80문항이고, 그림(도식) 문제 8문항이 들어 있습니다. 실제 필기는 35문항·60점 이상 합격입니다.",
+      estimateMin: 70,
       subjects: ["요양보호개론·장기요양보험", "노인건강·치매", "요양보호 각론·실무", "응급·감염·노인권익"],
       questions: [
-        {
+{
           id: "ybs-01",
           subject: "요양보호개론·장기요양보험",
           topic: "장기요양인정 신청",
@@ -1002,6 +1952,996 @@ window.QUIZ_DATA = {
           answer: 1,
           explanation: "성희롱에는 분명히 '싫다'고 밝히고 상황을 벗어나야 하며, 일시·장소·내용을 기록해 관리자와 상담·신고 창구에 알립니다. 참거나 웃어 넘기면 반복될 수 있습니다.",
           tip: "성희롱 = 단호히 거부 · 자리 벗어나기 · 기록 · 보고"
+        },
+{
+          id: "ybs-31",
+          subject: "요양보호개론·장기요양보험",
+          topic: "장기요양보험 운영",
+          type: "mcq",
+          stem: "노인장기요양보험의 운영 주체로 옳은 것은?",
+          choices: [
+            "국민건강보험공단",
+            "대한노인회",
+            "각 지방자치단체의 노인복지관",
+            "요양보호사 협회",
+            "민간 보험회사"
+          ],
+          answer: 0,
+          explanation: "노인장기요양보험은 보건복지부장관이 관리하고 국민건강보험공단이 운영합니다. 인정 신청 접수, 방문조사, 등급 판정 지원, 급여비 지급을 공단이 맡습니다.",
+          tip: "장기요양보험 = 관리 보건복지부 · 운영 국민건강보험공단"
+        },
+        {
+          id: "ybs-32",
+          subject: "요양보호개론·장기요양보험",
+          topic: "인정 절차",
+          type: "mcq",
+          stem: "장기요양인정 절차의 순서로 옳은 것은?",
+          choices: [
+            "신청 → 공단 방문조사 → 등급판정위원회 심의·판정 → 인정서 교부",
+            "신청 → 등급판정위원회 → 방문조사 → 인정서 교부",
+            "방문조사 → 인정서 교부 → 신청 → 등급판정",
+            "인정서 교부 → 신청 → 방문조사 → 등급판정",
+            "등급판정위원회 → 신청 → 인정서 교부 → 방문조사"
+          ],
+          answer: 0,
+          explanation: "신청서를 접수하면 공단 직원이 가정을 방문해 조사하고, 등급판정위원회가 심의해 등급을 정합니다. 그 결과로 장기요양인정서와 급여이용계획서가 교부됩니다.",
+          tip: "신청 → 방문조사 → 등급판정위원회 → 인정서"
+        },
+        {
+          id: "ybs-33",
+          subject: "요양보호개론·장기요양보험",
+          topic: "인정 유효기간",
+          type: "mcq",
+          stem: "장기요양인정의 유효기간으로 원칙적으로 옳은 것은?",
+          choices: ["6개월", "1년", "3년", "5년", "기간 제한이 없다"],
+          answer: 1,
+          explanation: "장기요양인정의 유효기간은 원칙적으로 1년이며, 상태가 나빠지거나 좋아지면 다시 심사합니다. 유효기간이 끝나기 전에 갱신 신청을 해야 급여가 끊기지 않습니다.",
+          tip: "인정 유효기간 = 원칙 1년 · 갱신 신청 필요"
+        },
+        {
+          id: "ybs-34",
+          subject: "요양보호개론·장기요양보험",
+          topic: "인지지원등급",
+          type: "mcq",
+          stem: "인지지원등급에 대한 설명으로 가장 옳은 것은?",
+          choices: [
+            "경증 치매 대상자로, 1~5등급에 해당하지 않는 사람에게 적용한다",
+            "신체 활동이 전혀 없는 사람에게만 적용한다",
+            "치매가 있어도 등급이 가장 무거운 사람에게 준다",
+            "인지지원등급은 급여를 받을 수 없다",
+            "65세 미만에게는 줄 수 없다"
+          ],
+          answer: 0,
+          explanation: "인지지원등급은 치매 진단을 받았지만 일상생활이 크게 어려워 1~5등급에 해당하지 않는 경증 치매 대상자에게 적용합니다. 인지활동형 프로그램, 방문요양 등 정해진 급여를 이용할 수 있습니다.",
+          tip: "인지지원등급 = 경증 치매 · 1~5등급 밖"
+        },
+        {
+          id: "ybs-35",
+          subject: "요양보호개론·장기요양보험",
+          topic: "급여 종류",
+          type: "mcq",
+          stem: "시설급여에 해당하는 것은?",
+          choices: [
+            "노인요양시설 입소",
+            "방문요양",
+            "주·야간보호",
+            "복지용구 급여",
+            "방문간호"
+          ],
+          answer: 0,
+          explanation: "시설급여는 노인요양시설이나 노인요양공동생활가정에 입소해 장기간 돌봄을 받는 급여입니다. 방문요양·주야간보호·방문간호·복지용구는 재가급여입니다.",
+          tip: "시설급여 = 노인요양시설 · 공동생활가정"
+        },
+        {
+          id: "ybs-36",
+          subject: "요양보호개론·장기요양보험",
+          topic: "방문목욕",
+          type: "mcq",
+          stem: "방문목욕 급여에 대한 설명으로 옳은 것은?",
+          choices: [
+            "목욕 시설을 갖추지 못한 가정에서 욕조·목욕차량 등을 이용해 목욕을 돕는다",
+            "목욕 후 반드시 병원에서 검사를 받아야 급여가 인정된다",
+            "집에서 목욕만 돕고 피부 관찰은 하지 않는다",
+            "방문목욕 중에는 가족이 반드시 함께 있어야만 한다",
+            "허리가 굽은 대상자도 세워서 씻겨야 한다"
+          ],
+          answer: 0,
+          explanation: "방문목욕은 가정에 욕조를 설치하거나 목욕차량을 이용해 대상자의 몸을 씻겨 드리는 재가급여입니다. 목욕 중에는 피부 상태와 넘어짐 위험을 함께 살핍니다.",
+          tip: "방문목욕 = 가정에서 목욕 · 피부 상태도 관찰"
+        },
+        {
+          id: "ybs-37",
+          subject: "요양보호개론·장기요양보험",
+          topic: "본인부담",
+          type: "mcq",
+          stem: "장기요양 급여 비용의 본인부담을 경감받을 수 있는 대상자는?",
+          choices: [
+            "기초생활보장 수급자나 차상위계층 같은 저소득 대상자",
+            "본인 집이 큰 대상자",
+            "자녀가 많은 대상자",
+            "요양보호사가 직접 신청한 대상자",
+            "나이가 90세 이상인 대상자"
+          ],
+          answer: 0,
+          explanation: "본인부담은 일반적으로 재가급여 15%, 시설급여 20%지만, 기초생활보장 수급자·차상위계층 등 저소득 대상자는 경감되어 부담이 줄어듭니다.",
+          tip: "본인부담 경감 = 수급자 · 차상위 저소득"
+        },
+        {
+          id: "ybs-38",
+          subject: "요양보호개론·장기요양보험",
+          topic: "요양보호사 직무",
+          type: "mcq",
+          stem: "요양보호사의 가사활동 지원에 해당하는 것은?",
+          choices: [
+            "세탁과 청소, 식사를 준비하는 일",
+            "혈압약을 임의로 조절하는 일",
+            "욕창 소독약을 발라 치료하는 일",
+            "진단서를 대신 작성하는 일",
+            "대상자의 재산을 관리하는 일"
+          ],
+          answer: 0,
+          explanation: "가사활동 지원은 세탁·청소·조리 등 생활을 돕는 일입니다. 투약 조절, 치료, 진단, 재산 관리는 요양보호사 업무 범위를 벗어납니다.",
+          tip: "가사 지원 = 청소·세탁·조리 · 치료·재산은 아님"
+        },
+        {
+          id: "ybs-39",
+          subject: "요양보호개론·장기요양보험",
+          topic: "급여 제공 기록",
+          type: "mcq",
+          stem: "급여 제공 과정에서 요양보호사의 기록으로 가장 옳은 것은?",
+          choices: [
+            "제공한 서비스와 대상자의 상태 변화를 사실대로 기록한다",
+            "문제가 생긴 날만 기록하고 평소에는 기록하지 않는다",
+            "추측한 진단명을 마음대로 적는다",
+            "기록은 근무가 끝난 뒤 기억에 의존해 한꺼번에 작성해도 된다",
+            "보호자가 요청하면 기존 기록을 고쳐 준다"
+          ],
+          answer: 0,
+          explanation: "급여제공기록지는 언제 어떤 서비스를 제공했는지, 대상자의 상태가 어떻게 변했는지 사실대로 남깁니다. 기록은 관찰한 즉시 작성하고, 다른 사람의 기록을 임의로 고치지 않습니다.",
+          tip: "기록 = 사실대로 · 바로 · 관찰한 그대로"
+        },
+        {
+          id: "ybs-40",
+          subject: "요양보호개론·장기요양보험",
+          topic: "재원",
+          type: "mcq",
+          stem: "노인장기요양보험의 재원으로 옳은 것은?",
+          choices: [
+            "건강보험 가입자의 보험료와 정부 지원, 급여 이용자의 본인부담",
+            "오직 국가 예산만으로 운영된다",
+            "대상자 본인이 전액 부담한다",
+            "민간 후원금만으로 운영된다",
+            "지방세만으로 운영된다"
+          ],
+          answer: 0,
+          explanation: "노인장기요양보험은 가입자가 내는 보험료, 국가·지방자치단체의 지원, 급여 이용자의 본인부담으로 운영됩니다.",
+          tip: "재원 = 보험료 + 정부 지원 + 본인부담"
+        },
+        {
+          id: "ybs-41",
+          subject: "요양보호개론·장기요양보험",
+          topic: "급여 이용 절차",
+          type: "mcq",
+          stem: "장기요양인정을 받은 뒤 급여를 이용하는 방법으로 가장 옳은 것은?",
+          choices: [
+            "급여이용계획서를 확인하고 원하는 장기요양기관과 이용계약을 맺는다",
+            "아무 기관이나 신청 없이 찾아가면 바로 서비스를 받는다",
+            "인정서를 받아도 기관과 계약하지 않으면 서비스를 받을 수 없다",
+            "급여 종류는 기관에서 마음대로 바꾼다",
+            "본인부담이 없으므로 비용은 확인하지 않아도 된다"
+          ],
+          answer: 2,
+          explanation: "급여이용계획서에 정해진 종류와 이용 한도 안에서 장기요양기관을 선택해 이용계약을 맺어야 실제 급여를 받을 수 있습니다. 기관은 계약 전에 급여 내용과 본인부담 비용을 설명합니다.",
+          tip: "인정서 + 기관 계약 + 이용계획서 = 급여 이용"
+        },
+        {
+          id: "ybs-42",
+          subject: "요양보호개론·장기요양보험",
+          topic: "노인학대 신고 의무",
+          type: "mcq",
+          stem: "노인복지법상 노인학대 신고 의무자에 해당하는 사람은?",
+          choices: [
+            "요양보호사와 장기요양기관 종사자",
+            "노인의 친구",
+            "이웃 주민만",
+            "노인과 같은 건물에 사는 사람만",
+            "신고 의무자는 없다"
+          ],
+          answer: 0,
+          explanation: "노인복지법은 요양보호사, 의료인, 사회복지사 등 노인과 가까이에서 일하는 사람을 노인학대 신고 의무자로 정하고 있습니다. 학대를 알게 되면 즉시 노인보호전문기관에 신고합니다.",
+          tip: "학대 신고 의무자 = 요양보호사 포함 · 1391"
+        },
+        {
+          id: "ybs-43",
+          subject: "요양보호개론·장기요양보험",
+          topic: "등급판정위원회",
+          type: "mcq",
+          stem: "장기요양등급판정위원회의 역할로 가장 옳은 것은?",
+          choices: [
+            "방문조사 결과를 바탕으로 장기요양인정 여부와 등급을 심의·판정한다",
+            "대상자의 집을 직접 청소해 준다",
+            "요양보호사 교육을 실시한다",
+            "급여비를 직접 지급한다",
+            "장기요양기관을 지정한다"
+          ],
+          answer: 0,
+          explanation: "등급판정위원회는 공단의 방문조사 결과와 의사소견서 등을 종합해 인정 여부와 등급을 심의·판정합니다. 급여비 지급은 공단이, 기관 지정은 지방자치단체가 맡습니다.",
+          tip: "등급판정위원회 = 인정 여부·등급 결정"
+        },
+        {
+          id: "ybs-44",
+          subject: "요양보호개론·장기요양보험",
+          topic: "방문간호",
+          type: "mcq",
+          stem: "방문간호 급여에 대한 설명으로 옳은 것은?",
+          choices: [
+            "의사·한의사의 지시서에 따라 간호사나 간호조무사가 가정을 방문해 간호를 제공한다",
+            "요양보호사가 단독으로 간호 처치를 한다",
+            "병원에 입원해야만 받을 수 있다",
+            "처방전 없이 약을 조제해 준다",
+            "혈압 측정은 방문간호에서 할 수 없다"
+          ],
+          answer: 0,
+          explanation: "방문간호는 의사나 한의사의 지시서를 바탕으로 간호사 또는 간호조무사가 가정을 방문해 투약 관리, 상처 관리, 건강 상담 등을 제공하는 재가급여입니다.",
+          tip: "방문간호 = 지시서 + 간호사·간호조무사 방문"
+        },
+{
+          id: "ybs-45",
+          subject: "노인건강·치매",
+          topic: "골다공증",
+          type: "mcq",
+          stem: "골다공증이 있는 노인의 간호로 옳은 것은?",
+          choices: [
+            "넘어지지 않도록 환경을 정비하고 칼슘·비타민 D 섭취를 돕는다",
+            "뼈를 튼튼하게 하려면 침상에서만 있게 한다",
+            "우유를 끊고 단백질을 줄인다",
+            "넘어져도 골절은 잘 생기지 않는다고 안내한다",
+            "햇빛을 전혀 쬐지 않게 한다"
+          ],
+          answer: 0,
+          explanation: "골다공증은 뼈가 약해져 넘어지면 골절이 잘 생기므로 낙상 예방이 가장 중요합니다. 칼슘·비타민 D와 적절한 햇빛, 체중 부하 운동이 도움이 됩니다.",
+          tip: "골다공증 = 낙상 예방 + 칼슘·비타민D + 햇빛"
+        },
+        {
+          id: "ybs-46",
+          subject: "노인건강·치매",
+          topic: "감각 변화",
+          type: "mcq",
+          stem: "시력과 청력이 모두 떨어진 노인과 대화할 때 가장 옳은 방법은?",
+          choices: [
+            "대상자의 정면에서 얼굴을 마주 보고 낮고 또박또박 말한다",
+            "뒤에서 큰 소리로 외친다",
+            "빨리 여러 가지를 한꺼번에 말한다",
+            "보청기와 안경은 불편하니 벗게 한다",
+            "알아듣지 못하면 대신 결정해 버린다"
+          ],
+          answer: 0,
+          explanation: "정면에서 얼굴과 입 모양을 보여 주고 낮고 또박또박 말하면 알아듣기 쉽습니다. 보청기·안경을 착용하게 하고, 이해하지 못하면 천천히 다시 설명합니다.",
+          tip: "감각 저하 = 정면 · 또박또박 · 보청기·안경 착용"
+        },
+        {
+          id: "ybs-47",
+          subject: "노인건강·치매",
+          topic: "욕창",
+          type: "mcq",
+          stem: "그림은 바로 누운(앙와위) 대상자를 위에서 본 모습이다. 이 자세에서 압력이 직접 걸리지 않는 부위는?",
+          diagram: `<svg viewBox="0 0 320 206" role="img" aria-label="앙와위에서 압력이 걸리는 신체 부위">
+  <rect x="0" y="0" width="320" height="206" rx="12" fill="#ffffff"/>
+  <circle cx="160" cy="26" r="17" fill="#fbeae0" stroke="#c9a99a" stroke-width="1.5"/>
+  <rect x="120" y="46" width="80" height="78" rx="24" fill="#fbeae0" stroke="#c9a99a" stroke-width="1.5"/>
+  <path d="M120 60 L106 114" stroke="#fbeae0" stroke-width="14" stroke-linecap="round"/>
+  <path d="M200 60 L214 114" stroke="#fbeae0" stroke-width="14" stroke-linecap="round"/>
+  <path d="M146 124 L142 172" stroke="#fbeae0" stroke-width="16" stroke-linecap="round"/>
+  <path d="M174 124 L178 172" stroke="#fbeae0" stroke-width="16" stroke-linecap="round"/>
+  <path d="M142 178 H130" stroke="#fbeae0" stroke-width="10" stroke-linecap="round"/>
+  <path d="M178 178 H190" stroke="#fbeae0" stroke-width="10" stroke-linecap="round"/>
+  <circle cx="160" cy="14" r="9" fill="#0e2740"/><text x="160" y="18" font-size="8.5" fill="#ffffff" text-anchor="middle" font-family="sans-serif" font-weight="800">A</text>
+  <circle cx="126" cy="56" r="9" fill="#0e2740"/><text x="126" y="60" font-size="8.5" fill="#ffffff" text-anchor="middle" font-family="sans-serif" font-weight="800">B</text>
+  <circle cx="160" cy="108" r="9" fill="#0e2740"/><text x="160" y="112" font-size="8.5" fill="#ffffff" text-anchor="middle" font-family="sans-serif" font-weight="800">C</text>
+  <circle cx="132" cy="180" r="9" fill="#0e2740"/><text x="132" y="184" font-size="8.5" fill="#ffffff" text-anchor="middle" font-family="sans-serif" font-weight="800">D</text>
+  <circle cx="204" cy="106" r="9" fill="#1fc8a9"/><text x="204" y="110" font-size="8.5" fill="#ffffff" text-anchor="middle" font-family="sans-serif" font-weight="800">E</text>
+  <text x="160" y="200" font-size="8.5" fill="#74899c" text-anchor="middle" font-family="sans-serif">A 뒤통수 · B 어깨 · C 엉치뼈 · D 발뒤꿈치 · E 엉덩이 옆(대전자)</text>
+</svg>`,
+          diagramCaption: "바로 누운 자세에서 몸이 mattress에 닿는 부위를 표시했습니다.",
+          choices: [
+            "A — 뒤통수",
+            "B — 어깨",
+            "C — 엉치뼈(꼬리뼈)",
+            "D — 발뒤꿈치",
+            "E — 엉덩이 옆(대전자)"
+          ],
+          answer: 4,
+          explanation: "앙와위에서는 뒤통수·어깨·엉치뼈·발뒤꿈치에 압력이 걸립니다. 엉덩이 옆 대전자는 옆으로 누울 때(측위) 압력이 걸리는 대표적인 욕창 호발 부위입니다.",
+          tip: "앙와위 = 뒤통수·어깨·엉치뼈·발뒤꿈치 / 측위 = 대전자"
+        },
+        {
+          id: "ybs-48",
+          subject: "노인건강·치매",
+          topic: "흡인성 폐렴",
+          type: "mcq",
+          stem: "흡인성 폐렴을 예방하기 위한 간호로 가장 옳은 것은?",
+          choices: [
+            "식사는 상체를 세우고 천천히 하며 식후 30분은 앉아 있게 한다",
+            "식사 후 바로 눕혀 잠을 자게 한다",
+            "입안이 마르지 않도록 구강간호는 하지 않는다",
+            "물은 반드시 누운 자세에서 먹인다",
+            "식사 중에는 말을 많이 시켜 기분을 좋게 한다"
+          ],
+          answer: 0,
+          explanation: "흡인성 폐렴은 음식이나 침이 기도로 들어가 생깁니다. 상체를 세우고 천천히 먹이며 삼킨 것을 확인하고, 식후 30분은 앉아 있게 하며 구강간호로 입안 세균을 줄입니다.",
+          tip: "흡인 예방 = 상체 세우기 · 천천히 · 식후 30분 · 구강간호"
+        },
+        {
+          id: "ybs-49",
+          subject: "노인건강·치매",
+          topic: "고혈압 관리",
+          type: "mcq",
+          stem: "고혈압이 있는 대상자의 생활 관리로 옳은 것은?",
+          choices: [
+            "혈압약은 증상이 없어도 처방대로 꾸준히 복용하게 한다",
+            "혈압이 정상이면 약을 임의로 끊는다",
+            "국물과 젓갈을 많이 먹도록 권한다",
+            "머리가 아프면 혈압약을 두 배로 먹인다",
+            "혈압은 한 달에 한 번만 재면 충분하다"
+          ],
+          answer: 0,
+          explanation: "고혈압은 증상이 없어도 합병증을 막기 위해 약을 꾸준히 복용해야 합니다. 싱겁게 먹고 규칙적으로 혈압을 재어 기록하며, 약 용량은 절대 임의로 조절하지 않습니다.",
+          tip: "고혈압 = 꾸준한 복약 · 싱겁게 · 규칙적 혈압 기록"
+        },
+        {
+          id: "ybs-50",
+          subject: "노인건강·치매",
+          topic: "저혈당",
+          type: "mcq",
+          stem: "당뇨병 대상자가 식은땀을 흘리며 손이 떨리고 말이 어눌해졌다. 가장 옳은 대응은?",
+          choices: [
+            "저혈당을 의심해 의식이 있으면 설탕물이나 사탕을 먹이고 상태를 확인한다",
+            "고혈당이라며 인슐린을 더 맞게 한다",
+            "물만 마시게 하고 지켜본다",
+            "운동을 시켜 혈당을 낮춘다",
+            "식사를 거르게 한다"
+          ],
+          answer: 0,
+          explanation: "식은땀·떨림·창백·말 어눌함은 저혈당 신호입니다. 의식이 있으면 당분을 먹이고 15분 뒤 다시 확인하며, 의식이 없으면 먹이지 말고 즉시 119에 신고합니다.",
+          tip: "저혈당 = 식은땀·떨림 · 의식 있으면 당분 · 없으면 119"
+        },
+        {
+          id: "ybs-51",
+          subject: "노인건강·치매",
+          topic: "뇌졸중 후유증",
+          type: "mcq",
+          stem: "뇌졸중 후 삼키기 어려운(연하곤란) 대상자의 식사 돕기로 가장 옳은 것은?",
+          choices: [
+            "상체를 세우고 적은 양씩 천천히 먹이며 삼킨 것을 확인한다",
+            "누운 자세로 먹여 흡인을 막는다",
+            "묽은 물을 한꺼번에 많이 먹인다",
+            "대화를 계속 걸어 집중을 돕는다",
+            "식사 후 바로 눕혀 쉬게 한다"
+          ],
+          answer: 0,
+          explanation: "연하곤란이 있으면 상체를 세우고 적은 양씩 천천히 먹이며 삼킨 것을 확인합니다. 묽은 액체는 오히려 빨리 넘어가 흡인 위험이 커서 농도를 조절한 음식이 도움이 됩니다.",
+          tip: "연하곤란 = 앉혀서 · 적은 양 · 천천히 · 삼킴 확인"
+        },
+        {
+          id: "ybs-52",
+          subject: "노인건강·치매",
+          topic: "치매 정신행동증상",
+          type: "mcq",
+          stem: "치매 대상자가 '내 돈을 훔쳐 갔다'며 보호자를 의심할 때 가장 옳은 대응은?",
+          choices: [
+            "따져서 틀렸다고 납득시키기보다 감정을 인정하고 원인을 살핀다",
+            "거짓말이라고 크게 꾸짖는다",
+            "기분이 나아질 때까지 무시한다",
+            "억제대를 적용해 진정시킨다",
+            "다른 사람에게 그 이야기를 널리 옮긴다"
+          ],
+          answer: 0,
+          explanation: "망상이나 의심은 불안과 기억 저하에서 생기므로 논리적으로 따지기보다 감정을 받아 주고 원인이 되는 불편함을 찾습니다. 환경을 단순하게 정리하고 규칙적인 생활로 불안을 줄입니다.",
+          tip: "의심·망상 = 공감 · 따지지 않기 · 불안 줄이기"
+        },
+        {
+          id: "ybs-53",
+          subject: "노인건강·치매",
+          topic: "치매 진행 단계",
+          type: "mcq",
+          stem: "중등도(중기) 치매의 특징으로 가장 옳은 것은?",
+          choices: [
+            "최근 기억이 크게 떨어지고 배회·화장실 실수 등으로 도움이 필요해진다",
+            "모든 일을 스스로 완벽하게 할 수 있다",
+            "이름과 얼굴을 항상 정확히 기억한다",
+            "대화와 판단에 전혀 문제가 없다",
+            "치매 초기보다 증상이 가볍다"
+          ],
+          answer: 0,
+          explanation: "중기 치매는 최근 기억 손상이 뚜렷해지고 옷 입기·화장실 이용 같은 일상생활에 도움이 필요해집니다. 배회, 망상, 수면 장애 같은 정신행동증상도 나타납니다.",
+          tip: "중기 치매 = 일상 도움 필요 · 배회·망상 증가"
+        },
+        {
+          id: "ybs-54",
+          subject: "노인건강·치매",
+          topic: "노인 우울증",
+          type: "mcq",
+          stem: "노인 우울증에 대한 설명으로 가장 옳은 것은?",
+          choices: [
+            "우울감보다 통증·식욕 저하 같은 신체 증상으로 나타나기 쉽다",
+            "노인이 우울한 것은 나이 때문이므로 치료하지 않아도 된다",
+            "자살 위험은 젊은 사람보다 낮다",
+            "우울하면 말수가 늘고 활동이 많아진다",
+            "치매와는 전혀 관련이 없다"
+          ],
+          answer: 0,
+          explanation: "노인 우울증은 슬픔을 직접 말하기보다 통증·소화불량·식욕 저하 같은 신체 증상으로 나타납니다. 노인의 자살 위험은 오히려 높아 관심과 관찰이 필요합니다.",
+          tip: "노인 우울 = 신체 증상으로 · 자살 위험 높음"
+        },
+        {
+          id: "ybs-55",
+          subject: "노인건강·치매",
+          topic: "탈수 예방",
+          type: "mcq",
+          stem: "노인의 탈수를 예방하기 위한 간호로 가장 옳은 것은?",
+          choices: [
+            "목마르지 않아도 물을 자주 조금씩 권한다",
+            "갈증을 느낄 때만 물을 준다",
+            "소변량이 줄면 물을 줄인다",
+            "입이 마르면 혀만 적셔 준다",
+            "여름에도 물 대신 커피만 마시게 한다"
+          ],
+          answer: 0,
+          explanation: "노인은 갈증 감각이 둔해 목마름을 잘 느끼지 못하므로 시간을 정해 물을 조금씩 권합니다. 소변량·색과 피부 상태를 관찰하고, 카페인·알코올은 이뇨 작용이 있어 주의합니다.",
+          tip: "노인 탈수 = 목마르지 않아도 물 · 소변색 확인"
+        },
+        {
+          id: "ybs-56",
+          subject: "노인건강·치매",
+          topic: "노인 약물",
+          type: "mcq",
+          stem: "여러 약을 복용하는 노인의 투약보조로 가장 옳은 것은?",
+          choices: [
+            "처방대로 복용하는지 확인하고 부작용 증상을 관찰해 보고한다",
+            "약이 많으면 임의로 줄여서 먹인다",
+            "부작용이 의심되어도 지켜만 본다",
+            "약을 먹기 싫어하면 끊어도 된다고 말한다",
+            "남은 약은 이웃에게 나눠 준다"
+          ],
+          answer: 0,
+          explanation: "노인은 여러 약을 함께 복용해 부작용과 약물 상호작용 위험이 큽니다. 처방대로 복용하는지 확인하고 어지럼·식욕 저하·변비 같은 변화를 관찰해 기록·보고하며, 임의로 조절하지 않습니다.",
+          tip: "노인 약물 = 복용 확인 · 부작용 관찰·보고 · 임의 조절 금지"
+        },
+{
+          id: "ybs-57",
+          subject: "요양보호 각론·실무",
+          topic: "체위변경",
+          type: "mcq",
+          stem: "욕창을 예방하려고 2시간마다 체위를 바꿀 때, 옆으로 30도 정도만 돌아누운 자세는?",
+          diagram: `<svg viewBox="0 0 320 150" role="img" aria-label="세 가지 누운 자세 비교">
+  <rect x="0" y="0" width="320" height="150" rx="12" fill="#ffffff"/>
+  <g stroke="#dfe9f2" stroke-width="7" stroke-linecap="round"><path d="M14 108 H96"/><path d="M118 108 H200"/><path d="M222 108 H304"/></g>
+  <circle cx="28" cy="92" r="11" fill="#fbeae0" stroke="#c9a99a" stroke-width="1.4"/>
+  <path d="M28 82 v-6" stroke="#c9a99a" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M40 98 H86" stroke="#fbeae0" stroke-width="18" stroke-linecap="round"/>
+  <circle cx="132" cy="78" r="11" fill="#fbeae0" stroke="#c9a99a" stroke-width="1.4"/>
+  <path d="M124 70 l-6 -5" stroke="#c9a99a" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M142 84 L194 98" stroke="#fbeae0" stroke-width="18" stroke-linecap="round"/>
+  <path d="M120 102 q-10 -16 2 -24" fill="#dbe9f5" stroke="#4f7fae" stroke-width="1.4"/>
+  <path d="M164 60 A32 32 0 0 1 188 76" stroke="#e8933a" stroke-width="2" fill="none" stroke-dasharray="4 3"/>
+  <text x="170" y="56" font-size="9" fill="#c1771f" font-family="sans-serif" font-weight="700">30°</text>
+  <circle cx="238" cy="96" r="11" fill="#fbeae0" stroke="#c9a99a" stroke-width="1.4"/>
+  <path d="M238 106 v6" stroke="#c9a99a" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M250 100 H296" stroke="#fbeae0" stroke-width="18" stroke-linecap="round"/>
+  <path d="M228 98 q-10 -8 -8 -18" stroke="#fbeae0" stroke-width="9" stroke-linecap="round" fill="none"/>
+  <g font-size="12" font-family="sans-serif" font-weight="800" fill="#0e2740" text-anchor="middle">
+    <text x="54" y="132">A</text><text x="158" y="132">B</text><text x="262" y="132">C</text>
+  </g>
+</svg>`,
+          diagramCaption: "A~C는 서로 다른 자세입니다. 몸을 옆으로 조금만 돌아누운 자세를 찾아보세요.",
+          choices: [
+            "A",
+            "B",
+            "C",
+            "A와 C",
+            "세 자세 모두 욕창 예방에는 쓰지 않는다"
+          ],
+          answer: 1,
+          explanation: "옆으로 30도 정도만 돌아누우면 엉덩이 옆(대전자)에 걸리는 압력이 줄어 욕창 예방에 좋습니다. 90도로 완전히 돌아누우면 대전자에 압력이 집중됩니다.",
+          tip: "욕창 예방 측위 = 90도가 아니라 30도"
+        },
+        {
+          id: "ybs-58",
+          subject: "요양보호 각론·실무",
+          topic: "지팡이 보행",
+          type: "mcq",
+          stem: "오른쪽 다리가 마비된 대상자가 지팡이를 짚고 걸을 때, 발을 내딛는 순서로 옳은 것은?",
+          diagram: `<svg viewBox="0 0 320 150" role="img" aria-label="지팡이 보행 세 단계">
+  <rect x="0" y="0" width="320" height="150" rx="12" fill="#ffffff"/>
+  <g stroke="#dfe9f2" stroke-width="6" stroke-linecap="round"><path d="M14 122 H96"/><path d="M118 122 H200"/><path d="M222 122 H304"/></g>
+  <g stroke="#0e2740" stroke-width="3" stroke-linecap="round" fill="none">
+    <path d="M56 58 v30"/><path d="M56 88 l-14 30"/><path d="M56 88 l14 30"/>
+    <path d="M142 58 v30"/><path d="M142 88 l-14 30"/><path d="M142 88 l14 30"/>
+    <path d="M246 58 v30"/><path d="M246 88 l-14 30"/><path d="M246 88 l14 30"/>
+  </g>
+  <g fill="#0e2740"><circle cx="56" cy="50" r="6"/><circle cx="142" cy="50" r="6"/><circle cx="246" cy="50" r="6"/></g>
+  <path d="M80 72 q-10 -12 -20 -6" stroke="#1fc8a9" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <path d="M80 72 V120" stroke="#1fc8a9" stroke-width="4" stroke-linecap="round"/>
+  <path d="M74 121 H88" stroke="#1fc8a9" stroke-width="4" stroke-linecap="round"/>
+  <path d="M158 114 L174 118" stroke="#1fc8a9" stroke-width="5" stroke-linecap="round"/>
+  <path d="M232 114 L218 118" stroke="#1fc8a9" stroke-width="5" stroke-linecap="round"/>
+  <g font-size="12" font-family="sans-serif" font-weight="800" fill="#0e2740" text-anchor="middle">
+    <text x="56" y="142">A</text><text x="142" y="142">B</text><text x="246" y="142">C</text>
+  </g>
+  <g font-size="8.5" font-family="sans-serif" fill="#74899c" text-anchor="middle">
+    <text x="94" y="46">지팡이</text><text x="172" y="106">마비측 다리</text><text x="228" y="106">건강측 다리</text>
+  </g>
+</svg>`,
+          diagramCaption: "지팡이는 건강한 쪽 손에 잡습니다. A는 지팡이, B는 마비된 오른쪽 다리, C는 건강한 왼쪽 다리를 내딛는 모습입니다.",
+          choices: [
+            "A → B → C",
+            "B → A → C",
+            "C → A → B",
+            "A → C → B",
+            "순서와 관계없이 편한 대로 걷는다"
+          ],
+          answer: 0,
+          explanation: "지팡이는 마비되지 않은 건강한 쪽 손에 잡고, 지팡이 → 마비측 다리 → 건강측 다리 순서로 내딛습니다. 마비측 다리가 지팡이와 함께 체중을 나눠 받아 안전합니다.",
+          tip: "지팡이 → 마비측 → 건강측 · 지팡이는 건강한 손에"
+        },
+        {
+          id: "ybs-59",
+          subject: "요양보호 각론·실무",
+          topic: "휠체어 이동",
+          type: "mcq",
+          stem: "편마비 대상자를 침대에서 휠체어로 옮길 때 휠체어를 두는 방법으로 가장 옳은 것은?",
+          diagram: `<svg viewBox="0 0 320 176" role="img" aria-label="침대와 휠체어 배치 각도">
+  <rect x="0" y="0" width="320" height="176" rx="12" fill="#ffffff"/>
+  <rect x="62" y="26" width="130" height="108" rx="10" fill="#f2f7fb" stroke="#0e2740" stroke-width="1.6"/>
+  <rect x="78" y="34" width="98" height="24" rx="6" fill="#e8f0f7" stroke="#c9d9e6" stroke-width="1.2"/>
+  <circle cx="126" cy="78" r="10" fill="#8fa6b8"/>
+  <path d="M126 88 V122" stroke="#8fa6b8" stroke-width="16" stroke-linecap="round"/>
+  <g transform="rotate(45 216 118)">
+    <rect x="196" y="104" width="40" height="28" rx="6" fill="#dbe9f5" stroke="#4f7fae" stroke-width="1.6"/>
+    <rect x="196" y="84" width="40" height="18" rx="6" fill="#cfe3f2" stroke="#4f7fae" stroke-width="1.6"/>
+    <circle cx="202" cy="138" r="7" fill="none" stroke="#4f7fae" stroke-width="2.2"/>
+    <circle cx="230" cy="138" r="7" fill="none" stroke="#4f7fae" stroke-width="2.2"/>
+  </g>
+  <path d="M192 122 A44 44 0 0 1 212 84" stroke="#e8933a" stroke-width="2" fill="none" stroke-dasharray="4 3"/>
+  <text x="236" y="164" font-size="10" fill="#c1771f" font-family="sans-serif" font-weight="700">45°</text>
+  <text x="127" y="152" font-size="9" fill="#74899c" text-anchor="middle" font-family="sans-serif">침대(위에서 본 모습)</text>
+  <text x="272" y="76" font-size="9" fill="#74899c" font-family="sans-serif" text-anchor="middle">휠체어</text>
+</svg>`,
+          diagramCaption: "침대 옆에 휠체어를 비스듬히 붙인 모습을 위에서 본 그림입니다.",
+          choices: [
+            "침대와 30~45도 각도로, 대상자의 건강한 쪽에 가까이 둔다",
+            "침대와 90도 각도로, 대상자의 마비된 쪽에 둔다",
+            "침대와 평행하게 발치에서 멀리 떨어뜨려 둔다",
+            "침대에서 1m 이상 떨어뜨려 대상자가 걸어가게 한다",
+            "각도와 방향은 상관없이 아무 곳에나 둔다"
+          ],
+          answer: 0,
+          explanation: "휠체어는 침대와 30~45도 각도로 대상자의 건강한 쪽에 가까이 두고 바퀴를 잠급니다. 대상자는 건강한 팔로 팔걸이를 짚고 일어나 마비측을 보호하며 앉습니다.",
+          tip: "휠체어 = 침대와 30~45도 · 건강한 쪽 · 바퀴 잠금"
+        },
+        {
+          id: "ybs-60",
+          subject: "요양보호 각론·실무",
+          topic: "의복 입히기",
+          type: "mcq",
+          stem: "편마비 대상자의 상의를 입힐 때 순서로 옳은 것은?",
+          diagram: `<svg viewBox="0 0 320 148" role="img" aria-label="편마비 대상자 옷 입히기 세 단계">
+  <rect x="0" y="0" width="320" height="148" rx="12" fill="#ffffff"/>
+  <path d="M24 46 L8 56 L14 72 L24 64 Z" fill="#dbe9f5" stroke="#4f7fae" stroke-width="1.4"/><path d="M68 46 L84 56 L78 72 L68 64 Z" fill="#1fc8a9" stroke="#4f7fae" stroke-width="1.4"/><path d="M24 46 H68 L66 98 H26 Z" fill="#f2f7fb" stroke="#0e2740" stroke-width="1.6"/><path d="M38 46 q8 9 16 0" stroke="#0e2740" stroke-width="1.4" fill="none"/><path d="M84 42 v26" stroke="#c9a99a" stroke-width="1.4" stroke-dasharray="3 2"/><text x="93" y="52" font-size="7" fill="#c9a99a" font-family="sans-serif">마비</text>
+  <path d="M128 46 L112 56 L118 72 L128 64 Z" fill="#1fc8a9" stroke="#4f7fae" stroke-width="1.4"/><path d="M172 46 L188 56 L182 72 L172 64 Z" fill="#dbe9f5" stroke="#4f7fae" stroke-width="1.4"/><path d="M128 46 H172 L170 98 H130 Z" fill="#f2f7fb" stroke="#0e2740" stroke-width="1.6"/><path d="M142 46 q8 9 16 0" stroke="#0e2740" stroke-width="1.4" fill="none"/><path d="M188 42 v26" stroke="#c9a99a" stroke-width="1.4" stroke-dasharray="3 2"/><text x="197" y="52" font-size="7" fill="#c9a99a" font-family="sans-serif">마비</text>
+  <path d="M232 46 L216 56 L222 72 L232 64 Z" fill="#dbe9f5" stroke="#4f7fae" stroke-width="1.4"/><path d="M276 46 L292 56 L286 72 L276 64 Z" fill="#dbe9f5" stroke="#4f7fae" stroke-width="1.4"/><path d="M232 46 H276 L274 98 H234 Z" fill="#f2f7fb" stroke="#0e2740" stroke-width="1.6"/><path d="M246 46 q8 9 16 0" stroke="#0e2740" stroke-width="1.4" fill="none"/><path d="M292 42 v26" stroke="#c9a99a" stroke-width="1.4" stroke-dasharray="3 2"/><text x="301" y="52" font-size="7" fill="#c9a99a" font-family="sans-serif">마비</text>
+  <g font-size="11" font-family="sans-serif" font-weight="800" fill="#0e2740" text-anchor="middle">
+    <text x="46" y="122">A</text><text x="150" y="122">B</text><text x="254" y="122">C</text>
+  </g>
+  <text x="160" y="140" font-size="8.5" fill="#74899c" text-anchor="middle" font-family="sans-serif">점선: 마비된 쪽(오른팔) · 초록 소매: 지금 팔을 넣는 곳</text>
+</svg>`,
+          diagramCaption: "점선으로 표시한 오른팔이 마비된 쪽입니다. 세 단계를 옳은 순서로 배열해 보세요.",
+          choices: [
+            "A → B → C",
+            "B → A → C",
+            "C → A → B",
+            "B → C → A",
+            "순서는 상관없다"
+          ],
+          answer: 0,
+          explanation: "옷을 입힐 때는 마비된 팔(마비측)을 먼저 소매에 넣고 건강한 팔을 나중에 넣습니다. 벗길 때는 반대로 건강한 팔부터 뺍니다.",
+          tip: "입을 때 = 마비측 먼저 · 벗을 때 = 건강측 먼저"
+        },
+        {
+          id: "ybs-61",
+          subject: "요양보호 각론·실무",
+          topic: "보행기 사용",
+          type: "mcq",
+          stem: "그림처럼 보행기(워커) 높이를 맞출 때 기준으로 가장 옳은 것은?",
+          diagram: `<svg viewBox="0 0 320 170" role="img" aria-label="보행기 높이 조절 기준">
+  <rect x="0" y="0" width="320" height="170" rx="12" fill="#ffffff"/>
+  <path d="M40 148 H280" stroke="#dfe9f2" stroke-width="6" stroke-linecap="round"/>
+  <path d="M96 56 V148 M220 56 V148" stroke="#8fa6b8" stroke-width="5" stroke-linecap="round"/>
+  <path d="M96 56 H220" stroke="#0e2740" stroke-width="7" stroke-linecap="round"/>
+  <path d="M120 48 V148 M196 48 V148" stroke="#c9d9e6" stroke-width="4" stroke-linecap="round" stroke-dasharray="6 5"/>
+  <path d="M132 30 v46" stroke="#0e2740" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="132" cy="22" r="8" fill="#0e2740"/>
+  <path d="M132 42 L108 60" stroke="#0e2740" stroke-width="7" stroke-linecap="round"/>
+  <path d="M132 42 L104 74" stroke="#0e2740" stroke-width="7" stroke-linecap="round" stroke-dasharray="0"/>
+  <circle cx="100" cy="62" r="4" fill="#1fc8a9"/>
+  <path d="M132 42 A34 34 0 0 0 102 66" stroke="#e8933a" stroke-width="2" fill="none" stroke-dasharray="4 3"/>
+  <text x="150" y="72" font-size="10" fill="#c1771f" font-family="sans-serif" font-weight="700">30°</text>
+  <path d="M258 56 V148" stroke="#c9d9e6" stroke-width="2" stroke-dasharray="4 4"/>
+  <text x="264" y="104" font-size="9" fill="#74899c" font-family="sans-serif">손잡이</text>
+  <text x="160" y="164" font-size="9" fill="#74899c" text-anchor="middle" font-family="sans-serif">점선: 보행기 높이 조절 구간</text>
+</svg>`,
+          diagramCaption: "팔꿈치를 굽힌 각도와 손잡이 높이의 관계를 나타낸 그림입니다.",
+          choices: [
+            "팔꿈치를 30도 정도 굽힌 상태에서 손잡이가 손목 높이에 오게 한다",
+            "팔을 완전히 펴서 손잡이가 어깨 높이에 오게 한다",
+            "겨드랑이가 닿을 만큼 높게 한다",
+            "허리 높이에 손잡이가 오게 한다",
+            "높이는 대상자의 키와 관계없이 가장 낮게 맞춘다"
+          ],
+          answer: 0,
+          explanation: "보행기 손잡이는 똑바로 섰을 때 팔꿈치를 30도 정도 굽힌 자세에서 손목 높이가 되도록 맞춥니다. 너무 낮으면 허리를 굽히게 되고, 너무 높으면 체중을 실을 수 없습니다.",
+          tip: "보행기 = 팔꿈치 30도 · 손잡이는 손목 높이"
+        },
+        {
+          id: "ybs-62",
+          subject: "요양보호 각론·실무",
+          topic: "목욕 돕기",
+          type: "mcq",
+          stem: "대상자의 목욕을 도울 때 가장 옳은 것은?",
+          choices: [
+            "물 온도를 38~40도로 확인하고 미끄럼 방지 매트를 깐 뒤 준비된 순서대로 돕는다",
+            "물 온도는 손으로만 대충 보고 45도 이상으로 맞춘다",
+            "욕실 문을 닫고 혼자 오래 있게 한다",
+            "욕조에 들어가기 전후 혈압 변화는 확인하지 않는다",
+            "목욕 중에는 대상자를 혼자 두고 다른 집안일을 한다"
+          ],
+          answer: 0,
+          explanation: "목욕은 물 온도(38~40도)를 반드시 확인하고 미끄럼 방지 매트와 손잡이를 준비합니다. 더운물은 어지럼·화상을 일으키며, 목욕 전후 혈압과 피부 상태를 확인하고 혼자 두지 않습니다.",
+          tip: "목욕 = 38~40도 · 미끄럼 방지 · 혼자 두지 않기"
+        },
+        {
+          id: "ybs-63",
+          subject: "요양보호 각론·실무",
+          topic: "구강간호",
+          type: "mcq",
+          stem: "식사 후 구강간호에 대한 설명으로 가장 옳은 것은?",
+          choices: [
+            "식후 입안 음식물을 닦아 내고 틀니를 빼서 씻어 준다",
+            "구강간호는 하루 한 번 아침에만 한다",
+            "의식이 저하된 대상자는 물을 입에 부어 헹구게 한다",
+            "틀니는 뜨거운 물에 담가 소독한다",
+            "입안이 마르면 세균이 줄어 폐렴 위험이 낮아진다"
+          ],
+          answer: 0,
+          explanation: "식후에는 입안에 남은 음식물을 닦아 내고 틀니를 빼서 흐르는 물에 씻어 줍니다. 입안이 마르면 세균이 늘어 흡인성 폐렴 위험이 커지므로 자주 관리합니다.",
+          tip: "구강간호 = 식후마다 · 틀니는 미지근한 물"
+        },
+        {
+          id: "ybs-64",
+          subject: "요양보호 각론·실무",
+          topic: "수면 돕기",
+          type: "mcq",
+          stem: "노인의 수면을 돕는 방법으로 가장 옳은 것은?",
+          choices: [
+            "낮잠을 짧게 하고 정해진 시간에 자고 깨도록 규칙적인 습관을 만든다",
+            "잠이 안 오면 낮잠을 길게 자게 한다",
+            "잠들기 전에 커피나 진한 차를 마시게 한다",
+            "밤에 깨어 있도록 낮에 활동을 줄인다",
+            "잠이 안 올 때마다 수면제를 임의로 먹인다"
+          ],
+          answer: 0,
+          explanation: "규칙적인 기상·취침 시간, 짧은 낮잠, 낮 활동과 햇빛 노출이 수면을 돕습니다. 카페인과 늦은 낮잠은 밤잠을 방해하며, 수면제는 처방 없이 임의로 먹이지 않습니다.",
+          tip: "수면 = 규칙적 시간 · 짧은 낮잠 · 카페인 줄이기"
+        },
+        {
+          id: "ybs-65",
+          subject: "요양보호 각론·실무",
+          topic: "회상요법",
+          type: "mcq",
+          stem: "치매 대상자와 회상요법을 할 때 가장 옳은 방법은?",
+          choices: [
+            "옛 사진이나 물건을 보며 즐거운 기억을 함께 이야기한다",
+            "기억이 틀렸을 때 바로잡아 정확하게 말하게 한다",
+            "기억력이 좋아질 때까지 같은 질문을 반복한다",
+            "과거 이야기는 혼란을 주므로 하지 않는다",
+            "대화 중에는 대상자가 말할 틈 없이 계속 설명한다"
+          ],
+          answer: 0,
+          explanation: "회상요법은 사진·음악·물건 같은 매개로 과거의 즐거운 기억을 함께 나누는 활동입니다. 틀린 기억을 다그쳐 고치기보다 감정을 받아 주고 편안하게 대화를 이끕니다.",
+          tip: "회상요법 = 사진·물건으로 함께 이야기 · 지적하지 않기"
+        },
+        {
+          id: "ybs-66",
+          subject: "요양보호 각론·실무",
+          topic: "유치도뇨 관리",
+          type: "mcq",
+          stem: "유치도뇨관을 하고 있는 대상자의 소변주머니 관리로 가장 옳은 것은?",
+          choices: [
+            "소변주머니를 방광보다 낮게 두고 소변색·양을 관찰해 기록한다",
+            "소변주머니를 방광보다 높게 매단다",
+            "소변주머니를 바닥에 닿게 두고 필요할 때만 비운다",
+            "도뇨관을 임의로 잠가 소변을 모아 둔다",
+            "소변이 새면 도뇨관을 다시 꽂는다"
+          ],
+          answer: 0,
+          explanation: "소변주머니는 항상 방광보다 낮게 두어 소변이 역류하지 않게 하고, 소변의 양·색·냄새를 관찰해 기록합니다. 관을 새로 넣거나 잠그는 것은 의료인의 판단에 따릅니다.",
+          tip: "소변주머니 = 방광 아래 · 바닥 닿지 않게 · 색·양 기록"
+        },
+{
+          id: "ybs-67",
+          subject: "응급·감염·노인권익",
+          topic: "기도폐쇄",
+          type: "mcq",
+          stem: "음식을 먹다가 목을 움켜쥐고 말을 못 하는 대상자에게 복부밀어내기(하임리히법)를 할 때, 주먹을 위치할 곳은?",
+          diagram: `<svg viewBox="0 0 320 190" role="img" aria-label="복부밀어내기 손 위치">
+  <rect x="0" y="0" width="320" height="190" rx="12" fill="#ffffff"/>
+  <path d="M96 40 q64 -12 128 0 v110 q0 12 -12 12 H108 q-12 0 -12 -12 z" fill="#fbeae0" stroke="#c9a99a" stroke-width="1.6"/>
+  <path d="M160 44 V96" stroke="#d9b7a6" stroke-width="3"/>
+  <path d="M120 74 q40 22 80 0" stroke="#d9b7a6" stroke-width="2" fill="none"/>
+  <path d="M120 92 q40 22 80 0" stroke="#d9b7a6" stroke-width="2" fill="none"/>
+  <circle cx="160" cy="148" r="4" fill="#c9a99a"/>
+  <circle cx="160" cy="92" r="10" fill="#0e2740"/><text x="160" y="96" font-size="9" fill="#ffffff" text-anchor="middle" font-family="sans-serif" font-weight="800">A</text>
+  <circle cx="160" cy="120" r="11" fill="#1fc8a9"/><text x="160" y="124" font-size="9" fill="#ffffff" text-anchor="middle" font-family="sans-serif" font-weight="800">B</text>
+  <circle cx="160" cy="162" r="10" fill="#0e2740"/><text x="160" y="166" font-size="9" fill="#ffffff" text-anchor="middle" font-family="sans-serif" font-weight="800">C</text>
+  <circle cx="212" cy="118" r="10" fill="#0e2740"/><text x="212" y="122" font-size="9" fill="#ffffff" text-anchor="middle" font-family="sans-serif" font-weight="800">D</text>
+  <circle cx="160" cy="58" r="10" fill="#0e2740"/><text x="160" y="62" font-size="9" fill="#ffffff" text-anchor="middle" font-family="sans-serif" font-weight="800">E</text>
+  <text x="248" y="150" font-size="9" fill="#74899c" font-family="sans-serif">● 배꼽</text>
+  <text x="160" y="184" font-size="9" fill="#74899c" text-anchor="middle" font-family="sans-serif">점: 배꼽 · A~E: 주먹을 댈 수 있는 위치</text>
+</svg>`,
+          diagramCaption: "배꼽(점)과 명치 끝 사이의 위치를 기준으로 지점을 표시했습니다.",
+          choices: [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          answer: 1,
+          explanation: "복부밀어내기는 배꼽과 명치 끝 사이에 주먹을 대고 위쪽·안쪽으로 밀어 올립니다. 명치나 갈비뼈를 직접 누르면 장기 손상이 생길 수 있습니다.",
+          tip: "하임리히 = 배꼽과 명치 사이 · 위로 밀어 올리기"
+        },
+        {
+          id: "ybs-68",
+          subject: "응급·감염·노인권익",
+          topic: "심폐소생술",
+          type: "mcq",
+          stem: "그림에서 성인 가슴압박의 위치와 깊이로 옳은 것은?",
+          diagram: `<svg viewBox="0 0 320 160" role="img" aria-label="가슴압박 위치와 깊이">
+  <rect x="0" y="0" width="320" height="160" rx="12" fill="#ffffff"/>
+  <g fill="#f7fafd" stroke="#0e2740" stroke-width="1.4">
+    <path d="M26 34 q22 -10 44 0 v78 q0 8 -8 8 h-28 q-8 0 -8 -8 z"/>
+    <path d="M130 34 q22 -10 44 0 v78 q0 8 -8 8 h-28 q-8 0 -8 -8 z"/>
+    <path d="M234 34 q22 -10 44 0 v78 q0 8 -8 8 h-28 q-8 0 -8 -8 z"/>
+  </g>
+  <g stroke="#c9d9e6" stroke-width="1.2" stroke-dasharray="4 3">
+    <path d="M48 42 V114"/><path d="M152 42 V114"/><path d="M256 42 V114"/>
+  </g>
+  <circle cx="48" cy="54" r="8" fill="#0e2740"/>
+  <circle cx="152" cy="104" r="8" fill="#0e2740"/>
+  <circle cx="256" cy="92" r="8" fill="#1fc8a9"/>
+  <path d="M256 92 v22" stroke="#1fc8a9" stroke-width="3" stroke-linecap="round"/>
+  <path d="M250 108 l6 8 l6 -8" fill="#1fc8a9" stroke="none"/>
+  <text x="264" y="70" font-size="9" fill="#0da489" font-family="sans-serif" font-weight="700">5cm</text>
+  <g font-size="11" font-family="sans-serif" font-weight="800" fill="#0e2740" text-anchor="middle">
+    <text x="48" y="138">A</text><text x="152" y="138">B</text><text x="256" y="138">C</text>
+  </g>
+  <g font-size="8.5" font-family="sans-serif" fill="#74899c" text-anchor="middle"><text x="48" y="152">위쪽</text><text x="152" y="152">가운데</text><text x="256" y="152">아래쪽</text></g>
+</svg>`,
+          diagramCaption: "점선은 가슴뼈 위치, 화살표는 압박 깊이를 나타냅니다.",
+          choices: [
+            "A — 약 5cm",
+            "B — 약 5cm",
+            "C — 약 5cm",
+            "C — 약 2cm",
+            "B — 약 8cm"
+          ],
+          answer: 2,
+          explanation: "성인 가슴압박은 가슴뼈 아래쪽 1/3(C)에 손꿈치를 대고 약 5cm 깊이로, 분당 100~120회 시행합니다. 매번 가슴이 완전히 돌아오게 하고 30:2로 인공호흡을 합니다.",
+          tip: "압박 = 가슴뼈 아래 1/3 · 5cm · 100~120회 · 30:2"
+        },
+        {
+          id: "ybs-69",
+          subject: "응급·감염·노인권익",
+          topic: "뇌졸중 조기증상",
+          type: "mcq",
+          stem: "뇌졸중을 빨리 알아차리기 위한 확인 방법으로 가장 옳은 것은?",
+          choices: [
+            "웃게 해 얼굴이 한쪽으로 처지는지, 두 팔을 들게 해 한쪽이 떨어지는지, 말이 어눌한지 본다",
+            "열이 나는지 체온만 잰다",
+            "배가 아픈지 물어본다",
+            "걸음이 느린지만 확인한다",
+            "기침이 나는지 확인한다"
+          ],
+          answer: 0,
+          explanation: "얼굴 처짐, 한쪽 팔의 힘 빠짐, 말이 어눌함은 뇌졸중의 대표 신호입니다. 하나라도 있으면 즉시 119에 신고하고 음식이나 물을 먹이지 않습니다.",
+          tip: "뇌졸중 = 얼굴·팔·말 확인 → 즉시 119 → 금식"
+        },
+        {
+          id: "ybs-70",
+          subject: "응급·감염·노인권익",
+          topic: "저혈당 응급",
+          type: "mcq",
+          stem: "당뇨병 대상자가 식은땀을 흘리며 떨고 있다. 의식이 있을 때 가장 옳은 처치는?",
+          choices: [
+            "설탕물이나 사탕 같은 당분을 먹인 뒤 상태를 다시 확인한다",
+            "인슐린을 추가로 맞춘다",
+            "밥을 굶기고 누워 있게 한다",
+            "의식이 있으면 아무것도 먹이지 않는다",
+            "운동을 시켜 혈당을 조절한다"
+          ],
+          answer: 0,
+          explanation: "의식이 있으면 15g 정도의 당분을 먹이고 15분 뒤 다시 확인합니다. 의식이 없으면 먹이면 흡인 위험이 있어 즉시 119에 신고합니다.",
+          tip: "저혈당 = 의식 있으면 당분 · 없으면 119"
+        },
+        {
+          id: "ybs-71",
+          subject: "응급·감염·노인권익",
+          topic: "경련 대응",
+          type: "mcq",
+          stem: "대상자가 갑자기 경련을 일으켰을 때 가장 옳은 대응은?",
+          choices: [
+            "옆으로 눕히고 주변의 위험한 물건을 치운 뒤 시간을 확인한다",
+            "입에 숟가락을 넣어 혀를 누른다",
+            "팔다리를 힘껏 잡아 누른다",
+            "물을 먹여 진정시킨다",
+            "경련이 멈출 때까지 혼자 두고 나간다"
+          ],
+          answer: 0,
+          explanation: "경련 중에는 옆으로 눕혀 기도와 흡인을 막고 주변 물건을 치우며 시작 시간과 양상을 관찰합니다. 입에 물건을 넣거나 힘으로 누르면 다치고, 5분 이상 지속되면 119에 신고합니다.",
+          tip: "경련 = 옆으로 눕히기 · 물건 치우기 · 시간 확인"
+        },
+        {
+          id: "ybs-72",
+          subject: "응급·감염·노인권익",
+          topic: "화상",
+          type: "mcq",
+          stem: "뜨거운 물에 손을 데었을 때 가장 먼저 할 응급처치는?",
+          choices: [
+            "흐르는 시원한 물에 15~20분간 식힌다",
+            "된장이나 기름을 바른다",
+            "물집을 터뜨려 물을 뺀다",
+            "얼음을 직접 피부에 오래 대고 있게 한다",
+            "붙은 옷을 힘으로 떼어 낸다"
+          ],
+          answer: 0,
+          explanation: "화상 직후에는 흐르는 시원한 물로 15~20분 식혀야 조직 손상을 줄일 수 있습니다. 민간요법(된장·기름)은 감염을 일으키고, 물집은 터뜨리지 않으며 옷은 붙어 있으면 그대로 두고 병원으로 갑니다.",
+          tip: "화상 = 흐르는 물 15~20분 · 물집은 그대로"
+        },
+        {
+          id: "ybs-73",
+          subject: "응급·감염·노인권익",
+          topic: "낙상 후 대응",
+          type: "mcq",
+          stem: "대상자가 넘어져 엉덩이를 다친 것 같아 일어나지 못한다. 가장 옳은 대응은?",
+          choices: [
+            "의식·통증·다친 부위를 확인하고 움직이지 않게 한 뒤 도움을 요청한다",
+            "빨리 일으켜 세워 침대에 눕힌다",
+            "다친 곳을 주물러 푼다",
+            "혼자 업어서 방으로 옮긴다",
+            "아무 증상이 없으면 바로 걷게 한다"
+          ],
+          answer: 0,
+          explanation: "고관절·척추 골절이 있을 수 있어 함부로 일으키면 손상이 커집니다. 의식과 통증 부위를 확인하고 그 자세로 움직이지 않게 한 뒤 의료인·119에 알립니다.",
+          tip: "낙상 = 확인 → 움직이지 않기 → 보고 (일으키지 않기)"
+        },
+        {
+          id: "ybs-74",
+          subject: "응급·감염·노인권익",
+          topic: "온열질환",
+          type: "mcq",
+          stem: "한여름 밖에서 어지럼과 고열을 보이는 대상자에게 가장 옳은 조치는?",
+          choices: [
+            "시원한 곳으로 옮겨 옷을 풀고 체온을 낮추며 119에 신고한다",
+            "더운 곳에 두고 물을 적게 준다",
+            "몸을 따뜻하게 덮어 땀을 내게 한다",
+            "계속 활동을 하게 한다",
+            "소금을 한꺼번에 많이 먹인다"
+          ],
+          answer: 0,
+          explanation: "고열·어지럼·두통·의식 변화는 열사병 등 온열질환의 신호로 생명을 위협할 수 있습니다. 시원한 곳으로 옮겨 옷을 풀고 몸을 식히며 즉시 119에 신고합니다.",
+          tip: "온열질환 = 시원한 곳 · 몸 식히기 · 즉시 119"
+        },
+        {
+          id: "ybs-75",
+          subject: "응급·감염·노인권익",
+          topic: "감염 예방",
+          type: "mcq",
+          stem: "독감 같은 비말 감염을 예방하기 위한 방법으로 가장 옳은 것은?",
+          choices: [
+            "마스크를 쓰고 대상자와 대화할 때 얼굴을 맞대지 않으며 기침 예절을 지킨다",
+            "손위생은 하지 않고 장갑만 착용한다",
+            "대상자의 침을 손으로 닦아 낸다",
+            "방은 계속 닫아 두고 환기를 하지 않는다",
+            "비말 감염은 거리와 관계없이 전파되지 않는다"
+          ],
+          answer: 0,
+          explanation: "비말은 기침·재채기로 1~2m 범위에 퍼지므로 마스크 착용, 얼굴을 맞대지 않기, 기침 예절, 손위생과 환기가 중요합니다. 장갑만으로는 감염을 막을 수 없습니다.",
+          tip: "비말 감염 = 마스크 · 기침예절 · 거리 두기 · 환기"
+        },
+        {
+          id: "ybs-76",
+          subject: "응급·감염·노인권익",
+          topic: "감염 예방",
+          type: "mcq",
+          stem: "대상자의 대변을 치운 뒤 감염 예방을 위해 할 일로 가장 옳은 것은?",
+          choices: [
+            "장갑을 벗은 뒤 비누로 손위생을 하고 주변을 소독한다",
+            "장갑을 낀 채 다른 대상자를 계속 돌본다",
+            "장갑만 벗으면 손위생은 필요 없다",
+            "대변은 소독하지 않고 그대로 버린다",
+            "기저귀는 침대 옆에 모아 둔다"
+          ],
+          answer: 0,
+          explanation: "배설물에는 병원체가 많아 장갑을 벗은 뒤 반드시 손위생을 하고 오염된 주변을 세척·소독합니다. 기저귀·폐기물은 밀폐해 정해진 곳에 버립니다.",
+          tip: "배설물 처리 = 장갑 후 손위생 · 주변 소독 · 폐기물 밀폐"
+        },
+        {
+          id: "ybs-77",
+          subject: "응급·감염·노인권익",
+          topic: "노인학대",
+          type: "mcq",
+          stem: "노인학대를 알게 되었을 때 신고하는 방법으로 옳은 것은?",
+          choices: [
+            "노인보호전문기관(1391)이나 수사기관에 즉시 신고하고 사실을 기록한다",
+            "가정 내 문제라며 신고하지 않는다",
+            "다음 근무 때 관리자에게만 말한다",
+            "당사자끼리 해결하도록 자리를 비켜 준다",
+            "신고하면 오히려 대상자가 다칠 수 있으니 알리지 않는다"
+          ],
+          answer: 0,
+          explanation: "노인학대를 알게 되면 즉시 노인보호전문기관(1391)이나 수사기관에 신고하고, 일시·장소·내용을 기록해 관리자에게도 알립니다. 요양보호사는 신고 의무자입니다.",
+          tip: "노인학대 = 즉시 1391 신고 · 기록 · 보고"
+        },
+        {
+          id: "ybs-78",
+          subject: "응급·감염·노인권익",
+          topic: "노인 권익",
+          type: "mcq",
+          stem: "노인의 의사결정과 관련된 요양보호사의 태도로 가장 옳은 것은?",
+          choices: [
+            "비교적 인정된 결과라도 대상자가 스스로 선택하도록 정보를 설명하고 존중한다",
+            "대상자 대신 모든 결정을 내려 준다",
+            "대상자의 의견이 틀리면 무시한다",
+            "가족이 정한 대로 따르게 하고 알리지 않는다",
+            "시간이 없다며 선택의 기회를 주지 않는다"
+          ],
+          answer: 0,
+          explanation: "자기결정권은 나이나 능력과 관계없이 존중되어야 합니다. 가능한 범위에서 선택지를 설명하고 스스로 고르도록 돕고, 결정을 존중하며 기록합니다.",
+          tip: "자기결정권 = 설명 → 선택 → 존중 · 대신 결정 금지"
+        },
+        {
+          id: "ybs-79",
+          subject: "응급·감염·노인권익",
+          topic: "개인정보 보호",
+          type: "mcq",
+          stem: "요양보호사가 대상자의 개인정보를 다루는 방법으로 옳은 것은?",
+          choices: [
+            "업무에 필요한 범위에서만 정보를 다루고 다른 사람에게 함부로 알리지 않는다",
+            "대상자의 병명을 이야깃거리로 다른 집에 이야기한다",
+            "보호자만 알면 되니 기록지에 상세히 적어 아무 곳에나 둔다",
+            "SNS에 대상자의 사진을 올려 좋은 일을 알린다",
+            "업무를 그만두면 개인정보를 자유롭게 쓸 수 있다"
+          ],
+          answer: 0,
+          explanation: "개인정보는 돌봄에 필요한 범위에서만 사용하고 비밀을 유지합니다. 사진·이름·병명을 함부로 알리거나 SNS에 올리면 개인정보 침해가 됩니다.",
+          tip: "개인정보 = 필요한 범위만 · 비밀 유지 · SNS 금지"
+        },
+        {
+          id: "ybs-80",
+          subject: "응급·감염·노인권익",
+          topic: "억제대와 인권",
+          type: "mcq",
+          stem: "넘어짐이 걱정되는 대상자에게 억제대를 사용할 때 가장 옳은 태도는?",
+          choices: [
+            "억제대 대신 환경과 활동을 조정하는 방법을 먼저 찾고, 사용하면 최소한으로 하고 자주 관찰한다",
+            "넘어질 것 같으면 우선 묶어 두고 나중에 생각한다",
+            "억제 중에는 피부 상태를 볼 필요가 없다",
+            "대상자가 불편해도 밤새 풀지 않는다",
+            "가족 요청만 있으면 의사 처방 없이 적용한다"
+          ],
+          answer: 0,
+          explanation: "억제대는 인권 침해가 될 수 있어 다른 방법으로 안전을 지킬 수 없을 때 의사 처방 아래 최소한으로 적용합니다. 피부·순환을 자주 확인하고 정해진 간격으로 풀어 관찰합니다.",
+          tip: "억제대 = 먼저 대안 · 처방 · 최소 사용 · 자주 풀고 관찰"
         }
       ]
     }
