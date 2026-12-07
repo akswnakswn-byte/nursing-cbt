@@ -336,6 +336,16 @@ ul {
   color: var(--text-2);
 }
 
+.site-foot a {
+  color: var(--mint-deep);
+  font-weight: 700;
+}
+
+.site-foot .study-link {
+  margin: 0 0 8px;
+  font-size: 12px;
+}
+
 .site-foot .copy {
   margin-top: 10px;
   font-size: 11px;

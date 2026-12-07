@@ -198,6 +198,10 @@
       "</section>" +
       '<section class="track-list">' + cards + "</section>" +
       '<footer class="site-foot">' +
+      '<p class="study-link">전체 문항·해설 한눈에 보기 — ' +
+      '<a href="study/kna.html">간호조무사 80제</a> · ' +
+      '<a href="study/care.html">요양보호사 80제</a> · ' +
+      '<a href="study/index.html">학습자료 목록</a></p>' +
       '<p><b>학습용 안내</b> 국시원 기출 원문을 복제하지 않고, 임상 경험을 바탕으로 새로 쓴 문제입니다. 실제 시험의 문항 수·배점과 다를 수 있습니다.</p>' +
       '<p class="copy">© 2026 간호공부 · 무료 배포용</p>' +
       "</footer>" +
