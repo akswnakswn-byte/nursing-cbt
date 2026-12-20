@@ -247,14 +247,15 @@
       '<section class="hero">' +
       '<p class="eyebrow">2027년 시험 대비 · 무료</p>' +
       '<h1>실전 CBT로<br><em>내 약점</em>이 보인다</h1>' +
-      '<p class="hero-sub">간호조무사 1회차 80제 · 2회차 40제, 요양보호사 80제. 실제 출제 범위 그대로 만든 자체 창작 문제입니다. 그림(도식) 문제 16문항 포함. 답을 고르면 바로 해설, 끝나면 영역별 정답률까지.</p>' +
+      '<p class="hero-sub">간호조무사 1회차 80제 · 2회차 40제, 요양보호사 1회차 80제 · 2회차 40제. 실제 출제 범위 그대로 만든 자체 창작 문제입니다. 그림(도식) 문제 16문항 포함. 답을 고르면 바로 해설, 끝나면 영역별 정답률까지.</p>' +
       "</section>" +
       '<section class="track-list">' + cards + "</section>" +
       '<footer class="site-foot">' +
       '<p class="study-link">전체 문항·해설 한눈에 보기 — ' +
       '<a href="study/kna.html">간호조무사 1회차 80제</a> · ' +
       '<a href="study/kna-2.html">간호조무사 2회차 40제</a> · ' +
-      '<a href="study/care.html">요양보호사 80제</a> · ' +
+      '<a href="study/care.html">요양보호사 1회차 80제</a> · ' +
+      '<a href="study/care-2.html">요양보호사 2회차 40제</a> · ' +
       '<a href="study/index.html">학습자료 목록</a></p>' +
       '<p><b>학습용 안내</b> 국시원 기출 원문을 복제하지 않고, 임상 경험을 바탕으로 새로 쓴 문제입니다. 실제 시험의 문항 수·배점과 다를 수 있습니다.</p>' +
       '<p class="copy">© 2026 간호공부 · 무료 배포용</p>' +

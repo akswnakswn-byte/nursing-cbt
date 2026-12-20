@@ -1,6 +1,6 @@
 /* 서비스워커 — 네트워크 우선, 실패하면 캐시(오프라인 대비)
-   내용을 크게 바꾼 뒤에는 CACHE 이름의 버전(v7)을 올려주세요. */
-var CACHE = "nursing-cbt-v7";
+   내용을 크게 바꾼 뒤에는 CACHE 이름의 버전(v8)을 올려주세요. */
+var CACHE = "nursing-cbt-v8";
 var ASSETS = [
   "./",
   "index.html",
@@ -15,6 +15,7 @@ var ASSETS = [
   "study/kna.html",
   "study/kna-2.html",
   "study/care.html",
+  "study/care-2.html",
   "icons/icon-192.png",
   "icons/icon-512.png",
   "icons/apple-touch-icon.png"

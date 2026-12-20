@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""nursing-cbt 검수 스크립트 (간호조무사 1·2회차 + 요양보호사, 200문항)
+"""nursing-cbt 검수 스크립트 (간호조무사 1·2회차 + 요양보호사 1·2회차, 240문항)
 - data.js 문항 데이터 무결성(회차별 문항 수, 과목 배분, 보기 수, 정답 인덱스, 해설, 팁, ID 중복)
 - 실제 화면에서 3개 회차 모두 완주 → 채점 → 영역별 막대 → 전체 해설 → 회차 점수 뱃지
 - 1회차 기존 기록(localStorage 키 kna/ybs) 호환
@@ -17,14 +17,15 @@ from playwright.sync_api import sync_playwright
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 PORT = 8011
-EXPECT = {"kna-r1": 80, "kna-r2": 40, "ybs-r1": 80}
-TOTAL_EXPECT = 200
+EXPECT = {"kna-r1": 80, "kna-r2": 40, "ybs-r1": 80, "ybs-r2": 40}
+TOTAL_EXPECT = 240
 SUBJECT_PLAN = {
     "kna-r1": {"기초간호학개요": 16, "보건간호학개요": 14, "공중보건학개론": 16, "의료관계법규": 12, "실기": 22},
     "kna-r2": {"기초간호학개요": 8, "보건간호학개요": 7, "공중보건학개론": 8, "의료관계법규": 6, "실기": 11},
     "ybs-r1": {"요양보호개론·장기요양보험": 20, "노인건강·치매": 20, "요양보호 각론·실무": 20, "응급·감염·노인권익": 20},
+    "ybs-r2": {"요양보호개론·장기요양보험": 10, "노인건강·치매": 10, "요양보호 각론·실무": 10, "응급·감염·노인권익": 10},
 }
-DIAGRAM_MIN = {"kna-r1": 8, "kna-r2": 0, "ybs-r1": 8}
+DIAGRAM_MIN = {"kna-r1": 8, "kna-r2": 0, "ybs-r1": 8, "ybs-r2": 0}
 
 errors = []
 
@@ -121,10 +122,11 @@ def main():
         check(grand == TOTAL_EXPECT, f"총 {grand}문항 (기대 {TOTAL_EXPECT})")
         check(len(all_ids) == len(set(all_ids)), "문항 ID 중복 없음")
         # 2회차 문항이 1회차와 겹치지 않는지(발문 동일 여부)
-        r1_stems = {q["stem"] for t in data["tracks"] for r in t["rounds"] if r["id"] == "kna-r1" for q in r["questions"]}
-        r2_stems = [q["stem"] for t in data["tracks"] for r in t["rounds"] if r["id"] == "kna-r2" for q in r["questions"]]
-        dup = [s for s in r2_stems if s in r1_stems]
-        check(not dup, f"2회차 발문이 1회차와 중복 없음 {dup[:3]}")
+        for r1_id, r2_id in (("kna-r1", "kna-r2"), ("ybs-r1", "ybs-r2")):
+            r1_stems = {q["stem"] for t in data["tracks"] for r in t["rounds"] if r["id"] == r1_id for q in r["questions"]}
+            r2_stems = [q["stem"] for t in data["tracks"] for r in t["rounds"] if r["id"] == r2_id for q in r["questions"]]
+            dup = [s for s in r2_stems if s in r1_stems]
+            check(not dup, f"{r2_id} 발문이 {r1_id}와 중복 없음 {dup[:3]}")
         print(f"       버전 {data['version']}")
 
         # ---------- 홈 화면 ----------
@@ -132,7 +134,7 @@ def main():
         body = page.inner_text("body")
         check(page.locator(".track-card").count() == 2, "트랙 카드 2개")
         check("실전 CBT로" in body and "내 약점" in body, "히어로 문구 '실전 CBT로 내 약점이 보인다'")
-        check("2회차 40제" in body and "요양보호사 80제" in body, "히어로 서브에 회차·80제 표기")
+        check("2회차 40제" in body and "요양보호사 1회차 80제" in body, "히어로 서브에 회차·80제 표기")
         check("회차 선택" in body, "트랙 카드에 '회차 선택' 표기")
         check("NCLEX" not in body, "국내 시험 전용: NCLEX 문구 없음")
         check("만든 사람" not in body and page.locator(".badge-card").count() == 0, "'만든 사람' 배지 없음")
@@ -158,8 +160,12 @@ def main():
         page.wait_for_timeout(150)
         page.click('[data-action="open-start"][data-track="ybs"]')
         page.wait_for_selector(".sheet")
-        check(page.locator(".round-row").count() == 1, "요양보호사 회차 행 1개")
-        check(page.locator(".sheet-stats b").all_inner_texts()[:2] == ["1", "80"], "요양보호사 시트 1회차·80문항")
+        check(page.locator(".round-row").count() == 2, "요양보호사 회차 행 2개")
+        check(page.locator(".sheet-stats b").all_inner_texts()[:2] == ["2", "120"], "요양보호사 시트 2회차·120문항")
+        check(page.locator(".round-badge.todo").count() == 2, "요양보호사 첫 방문: 두 회차 모두 '미응시' 뱃지")
+        ybs_sheet = page.inner_text(".sheet")
+        check("1회차 · 기본 종합" in ybs_sheet and "2회차 · 현장 실전" in ybs_sheet, "요양보호사 1·2회차 행 표시")
+        check("40문항" in ybs_sheet, "요양보호사 2회차 40문항 표기")
         page.click(".sheet-close")
         page.wait_for_timeout(100)
 
