@@ -12,7 +12,7 @@ window.QUIZ_DATA = {
   updated: "2026-12-21",
   author: {
     badge: "임상 10년 RN · 다락원 교재 3권 집필",
-    title: "대학병원 마취회복실 임상 10년",
+    title: "대학병원 마취과 임상 10년",
     site: "간호공부"
   },
 
